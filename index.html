@@ -207,6 +207,11 @@
         </button>
       </div>
 
+      <div class="space-y-1.5 -mt-3">
+        <button onclick="switchMainTab('year')" id="nav-year" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition"><span class="flex items-center gap-3"><span class="font-mono text-[10px] opacity-60">06</span><i class="ph-bold ph-calendar-dots text-base"></i><span>ภาพรวมวันงานทั้งปี</span></span><span class="text-[10px] font-mono opacity-60">EVENT</span></button>
+        <button onclick="switchMainTab('archive')" id="nav-archive" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition"><span class="flex items-center gap-3"><span class="font-mono text-[10px] opacity-60">07</span><i class="ph-bold ph-archive-box text-base"></i><span>คลังโปรเจกต์ & รีวิวปี</span></span><span id="nav-badge-archive" class="px-2 py-0.5 text-[10px] rounded bg-[#EAE7DF] dark:bg-[#333] font-mono font-bold">0</span></button>
+      </div>
+
       <!-- Active Projects Index -->
       <div class="space-y-2 pt-4 border-t-[1.5px] border-[#D5D0C5] dark:border-[#383632]">
         <div class="flex items-center justify-between px-1">
@@ -434,6 +439,8 @@
             </div>
           </div>
         </div>
+
+        <div id="event-strip" class="flat-card p-5 space-y-4"></div>
 
         <!-- NEW: 6-Stage Strategic Workflow Pipeline & Bottleneck Advisor -->
         <div class="flat-card p-6 space-y-5 bg-white dark:bg-[#252422]">
@@ -801,6 +808,8 @@
         </div>
       </section>
 
+    <section id="view-year" class="hidden space-y-6"><div id="year-content"></div></section>
+      <section id="view-archive" class="hidden space-y-6"><div id="archive-content"></div></section>
     </main>
   </div>
 
@@ -1419,6 +1428,10 @@
     </div>
   </div>
 
+  <div id="sales-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div id="sales-modal-body" class="flat-card max-w-2xl w-full p-5 sm:p-7 my-8 max-h-[92vh] overflow-y-auto bg-[#F7F6F2] dark:bg-[#1E1E1C] space-y-4 text-xs"></div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-50 space-y-2 pointer-events-none"></div>
 
@@ -1434,1000 +1447,663 @@
 
     /*__PORTABLE_EMBEDDED_STATE_START__*/
     const PORTABLE_EMBEDDED_STATE = {
-  "projects": [
-    {
-      "id": "proj-1791960176350",
-      "name": "Udomkati 6 Year Anniversary",
-      "category": "Event",
-      "targetDate": "2026-11-07",
-      "color": "#c86d51"
-    },
-    {
-      "id": "proj-1791960864837",
-      "name": "Udomkati on Tour",
-      "category": "Brewing Class",
-      "targetDate": "2026-10-22",
-      "color": "#36587d"
-    },
-    {
-      "id": "proj-1791961989238",
-      "name": "Brewing Playground Oct.",
-      "category": "Campaign NTMB",
-      "targetDate": "2026-10-17",
-      "color": "#ecdb22"
-    },
-    {
-      "id": "proj-1791962273950",
-      "name": "Brew Asia เวียดนาม",
-      "category": "Event Content",
-      "targetDate": "2026-10-29",
-      "color": "#2912d9"
-    },
-    {
-      "id": "proj-1791962400821",
-      "name": "Pro Series Oct",
-      "category": "Brewing Class",
-      "targetDate": "2026-11-21",
-      "color": "#51bac8"
-    },
-    {
-      "id": "proj-1791962700701",
-      "name": "Brewpub Bootcamp Nov.",
-      "category": "Brewing Class",
-      "targetDate": "2026-11-12",
-      "color": "#ff3c00"
-    },
-    {
-      "id": "proj-1791968390411",
-      "name": "VLB microbrewery Course",
-      "category": "Brewing Class",
-      "targetDate": "2026-11-02",
-      "color": "#c57fe6"
-    },
-    {
-      "id": "proj-1792032058818",
-      "name": "Corporate E-Learning",
-      "category": "AI & PDF Planned Project",
-      "targetDate": "2026-12-25",
-      "color": "#89d28e"
-    },
-    {
-      "id": "proj-1792032223387",
-      "name": "Clip Video Social Media",
-      "category": "Marketing",
-      "targetDate": "2026-10-26",
-      "color": "#f88d54"
-    }
-  ],
   "members": [
     {
+      "color": "#6366f1",
+      "duty": "ดูภาพรวมโปรเจกต์ทั้งหมด, คิดโปรเจกต์ใหม่ๆ เพื่อให้แม็คนำไปเสนอผู้ใหญ่, ตามงานลูกทีมเพื่อให้งานตรงตาม Timeline",
       "id": "mem-matt",
       "name": "แมท (Matt)",
-      "role": "วางแผนกลยุทธ์ & Creative Program",
-      "color": "#6366f1",
-      "duty": "ดูภาพรวมโปรเจกต์ทั้งหมด, คิดโปรเจกต์ใหม่ๆ เพื่อให้แม็คนำไปเสนอผู้ใหญ่, ตามงานลูกทีมเพื่อให้งานตรงตาม Timeline"
+      "role": "วางแผนกลยุทธ์ & Creative Program"
     },
     {
+      "color": "#f59e0b",
+      "duty": "Approve โปรเจกต์ต่างๆ, อนุมัติเงิน/งบประมาณ, ไปคุยกับผู้ใหญ่เพื่อให้โปรเจกต์ดำเนินการได้",
       "id": "mem-mac",
       "name": "แม็ค (Mac)",
-      "role": "Director & Approver",
-      "color": "#f59e0b",
-      "duty": "Approve โปรเจกต์ต่างๆ, อนุมัติเงิน/งบประมาณ, ไปคุยกับผู้ใหญ่เพื่อให้โปรเจกต์ดำเนินการได้"
+      "role": "Director & Approver"
     },
     {
+      "color": "#10b981",
+      "duty": "คิดกิมมิคหลักสูตร, ทำเบียร์ (Brewing), คิดและบรีฟ Artwork",
       "id": "mem-oak",
       "name": "โอ๊ค (Oak)",
-      "role": "Brewer & PM Brewing Class",
-      "color": "#10b981",
-      "duty": "คิดกิมมิคหลักสูตร, ทำเบียร์ (Brewing), คิดและบรีฟ Artwork"
+      "role": "Brewer & PM Brewing Class"
     },
     {
+      "color": "#0ea5e9",
+      "duty": "ดูแลบัญชี/เบิกจ่ายงบประมาณ, ประสานงานฝ่ายต่างๆ และเตรียมงาน/อุปกรณ์หน้างาน",
       "id": "mem-pack",
       "name": "แพ็ค (Pack)",
-      "role": "บัญชี & ผู้ช่วยประสานงาน",
-      "color": "#0ea5e9",
-      "duty": "ดูแลบัญชี/เบิกจ่ายงบประมาณ, ประสานงานฝ่ายต่างๆ และเตรียมงาน/อุปกรณ์หน้างาน"
+      "role": "บัญชี & ผู้ช่วยประสานงาน"
     },
     {
+      "color": "#ec4899",
+      "duty": "ถาม-ตอบและขายหลักสูตร, ทำ Content Clip, บรีฟงานกราฟิกให้ได้ผลงานตามเวลา",
       "id": "mem-pla",
       "name": "ปลา (Pla)",
-      "role": "Admin & Content Clip",
-      "color": "#ec4899",
-      "duty": "ถาม-ตอบและขายหลักสูตร, ทำ Content Clip, บรีฟงานกราฟิกให้ได้ผลงานตามเวลา"
+      "role": "Admin & Content Clip"
     },
     {
+      "color": "#f97316",
+      "duty": "ทำโพสต์ลง Social Media, วางตาราง Content ขาย, บรีฟงานกราฟิกให้ได้ผลงานตามเวลา",
       "id": "mem-looktan",
       "name": "ลูกตาล (Looktan)",
-      "role": "Writer & Content Planner",
-      "color": "#f97316",
-      "duty": "ทำโพสต์ลง Social Media, วางตาราง Content ขาย, บรีฟงานกราฟิกให้ได้ผลงานตามเวลา"
+      "role": "Writer & Content Planner"
+    },
+    {
+      "color": "#8b5cf6",
+      "duty": "วิเคราะห์กลุ่มเป้าหมาย & Report data Ads",
+      "id": "mem-1792047661911",
+      "name": "เพียว",
+      "role": "Ads Optimizer"
+    }
+  ],
+  "projects": [
+    {
+      "category": "Brewing Class",
+      "color": "#ff3c00",
+      "id": "proj-1791962700701",
+      "name": "Brewpub Bootcamp Dec.",
+      "targetDate": "2026-11-12"
+    },
+    {
+      "category": "AI & PDF Planned Project",
+      "color": "#89d28e",
+      "id": "proj-1792032058818",
+      "name": "Corporate E-Learning",
+      "targetDate": "2026-12-25"
+    },
+    {
+      "category": "Marketing",
+      "color": "#f88d54",
+      "id": "proj-1792032223387",
+      "name": "Clip Video Social Media",
+      "targetDate": "2026-10-26"
+    },
+    {
+      "category": "Brewing Class / Campaign",
+      "color": "#19797b",
+      "id": "proj-1794560859038",
+      "name": "ทำ presentation Project 2027 ให้ partner",
+      "targetDate": "2026-12-31"
+    },
+    {
+      "category": "ฺBranding - Engage",
+      "color": "#c9f005",
+      "id": "proj-1796197955134",
+      "name": "Content - Lifestyle",
+      "targetDate": "2026-12-27"
     }
   ],
   "tasks": [
     {
-      "id": "t-1792037961551",
-      "title": "google Form Regis & Invite",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-15",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "in_progress",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1792036404349",
-      "title": "Post ขาย  Class Bootcamp",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-21",
       "advanceDays": 3,
       "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
+      "deadline": "2026-12-15",
+      "id": "t-1796786529044",
       "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1792036113143",
-      "title": "Class Date",
-      "projectId": "proj-1791962400821",
-      "startDate": "2026-10-15",
-      "deadline": "2026-11-21",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
       "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1792036063576",
-      "title": "Content Hop เขียน",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-27",
-      "advanceDays": 3,
-      "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1792036014976",
-      "title": "ทำ Clip Fresh Hop",
-      "projectId": "proj-1791962400821",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1792035710210",
-      "title": "Post ขาย คลาส",
-      "projectId": "proj-1791962400821",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-19",
-      "advanceDays": 3,
-      "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เน้นเรื่อง Fresh Hop",
-      "links": []
-    },
-    {
-      "id": "t-1792032417164",
-      "title": "นำมาทำคลิปสั้นลง ช่องทางอื่นๆ",
       "projectId": "proj-1792032223387",
-      "startDate": "2026-10-30",
-      "deadline": "2026-11-09",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
+      "startDate": "2026-12-14",
       "status": "todo",
-      "priority": "medium",
-      "notes": "",
+      "title": "ส่งสคริป Christmas Beer ให้ปลา",
       "links": []
     },
     {
-      "id": "t-1792032370806",
-      "title": "ส่งให้ Editor ใส่ Effect",
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-12-23",
+      "id": "t-1796196943052",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1796197955134",
+      "startDate": "2026-12-23",
+      "status": "todo",
+      "title": "AW ประกาศผลรางวัลเล่นเกม",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-12-21",
+      "id": "t-1796196829725",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1796197955134",
+      "startDate": "2026-12-21",
+      "status": "todo",
+      "title": "AW คริสมาสต์ 25 นี้ มีอีเวนท์ไหนน่าไป",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-12-17",
+      "id": "t-1796196444298",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1796197955134",
+      "startDate": "2026-12-17",
+      "status": "todo",
+      "title": "AW เล่นเกมแจกของรางวัล -จิ๊กซอร์ทายชื่อโรงเบียร์",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2027-01-01",
+      "id": "t-1796015240237",
+      "notes": "",
+      "priority": "medium",
       "projectId": "proj-1792032223387",
-      "startDate": "2026-10-26",
-      "deadline": "2026-10-30",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
+      "startDate": "2027-01-01",
       "status": "todo",
-      "priority": "medium",
-      "notes": "",
+      "title": "เปลี่ยนรูป Profile + COVER PAGE FB เปิดปีใหม่",
       "links": []
     },
     {
-      "id": "t-1792032327105",
-      "title": "ตัดต่อ Clip Non-Effect [Long]",
-      "projectId": "proj-1792032223387",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-26",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "ทำคลิปลง Youtube",
-      "links": []
-    },
-    {
-      "id": "t-1791974215377",
-      "title": "VLB onsite",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-07",
-      "deadline": "2026-11-07",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "นัดเจ้าของโรงเพื่อ visit",
-      "links": []
-    },
-    {
-      "id": "t-1791973652623",
-      "title": "VLB Day 5",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-06",
-      "deadline": "2026-11-06",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "[ปลา:อัด วีดีโอสอนแทนแพ็ค] [โอ๊ค:ทำสรุปรวมคำถาม]",
-      "links": []
-    },
-    {
-      "id": "t-1791973634357",
-      "title": "VLB Day 4",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-05",
-      "deadline": "2026-11-05",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "แพ็ค ถ่ายงานให้ปลา อัด วีดีโอสอน แทน",
-      "links": []
-    },
-    {
-      "id": "t-1791973615362",
-      "title": "VLB Day 3",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-04",
-      "deadline": "2026-11-04",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791973591772",
-      "title": "VLB Day 2",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-03",
-      "deadline": "2026-11-03",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791973572413",
-      "title": "VLB online Day 1.",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-02",
-      "deadline": "2026-11-02",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "Test ระบบ 11.00น. [ปลา : ตามลูกค้า] [โอ็ค : ตาม Ins.ไทย & ทำ list คำถาม] [แพ็ค : อัดคลิปการสอน]",
-      "links": []
-    },
-    {
-      "id": "t-1791973355841",
-      "title": "Final Beer Sponsor",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-28",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791973179859",
-      "title": "ทำสรุป Ver.Eng ส่งพี่อ้อ",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "ทำสรุปงานส่ง เพื่อให้พี่อ้อ ส่งให้ทาง VLB",
-      "links": []
-    },
-    {
-      "id": "t-1791972910997",
-      "title": "นำเสนอผู้ใหญ่เพื่อ Approve โปรเจกต์และอนุมัติงบประมาณดำเนินงาน",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-mac",
-      "status": "waiting_mac",
-      "priority": "medium",
-      "notes": "[Decision Needed]: ขออนุมัติโครงการและงบประมาณ | [Budget Amount]: ระบุยอดเงิน | [Next Step]: ส่งต่อให้แพ็คเบิกจ่ายทันทีที่อนุมัติ",
-      "links": []
-    },
-    {
-      "id": "t-1791972010422",
-      "title": "ส่ง invitation เชิญ แขกร่วมงาน",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-19",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-mac",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เชิญแขกนอกวงการเบียร์",
-      "links": []
-    },
-    {
-      "id": "t-1791971245497",
-      "title": "Set up งาน",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-11-06",
-      "deadline": "2026-11-06",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791971230678",
-      "title": "Recheck การเตรียมงานทั้งหมด",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-11-05",
-      "deadline": "2026-11-05",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791971191776",
-      "title": "CF ทีมงาน และ Instrucror",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-11-11",
-      "deadline": "2026-11-11",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791971148125",
-      "title": "Recheck อุปกรณ์ การสอน",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-11-11",
-      "deadline": "2026-11-11",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791968975698",
-      "title": "จัดทำ Sequence วัน onsite เรื่องการ Wrap up",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-26",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "คิดวิธีการสอน + Sequecne + ประสาน Instructor",
-      "links": []
-    },
-    {
-      "id": "t-1791968869599",
-      "title": "ผลิต mock up ใบ certificate",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-11-02",
-      "deadline": "2026-11-05",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791968756685",
-      "title": "ทำหนังสือ ส่งให้มหาวิทยาลัย เรื่องเชิญเรียน",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "ธรรมศาสตร์ , จุฬา , ม.ขอนแก่น , ม.แม่โจ้",
-      "links": []
-    },
-    {
-      "id": "t-1791968628774",
-      "title": "ทำข้อมูลลูกค้า",
-      "projectId": "proj-1791968390411",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "รวมข้อมูลลูกค้า เพื่อส่งให้ทาง VLB สรุปรายชื่อ และทำเมลแจ้งรายละเอียด",
-      "links": []
-    },
-    {
-      "id": "t-1791968014590",
-      "title": "ตรวจค่าการ Fermentation , Dry hop , Yeast & Special Session",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-11-15",
-      "deadline": "2026-11-15",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "Special Session by Partner",
-      "links": []
-    },
-    {
-      "id": "t-1791967779159",
-      "title": "Brewing Date",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-11-14",
-      "deadline": "2026-11-14",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เตรียมอุปกรณ์ วัตถุดิบ ในการต้มเบียร์",
-      "links": []
-    },
-    {
-      "id": "t-1791967712069",
-      "title": "Onsite ดู Location",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-11-13",
-      "deadline": "2026-11-13",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "สอนเรื่องเครื่องจักร และ ดูสถานที่",
-      "links": []
-    },
-    {
-      "id": "t-1791963121951",
-      "title": "วางแผนการยิง ads",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "ทำงบประมาณ และแผนระยะเวลาการยิง ads",
-      "links": []
-    },
-    {
-      "id": "t-1791963080094",
-      "title": "ตัดต่อ Content Clip โปรโมตหลักสูตร + บรีฟปกคลิปกราฟิก + เตรียมสคริปต์ตอบแชทขาย",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "[Video Hook]: ประเด็นเปิดคลิป | [Duration/Platform]: Reels/TikTok 45-60s | [Graphic Cover]: บรีฟปกคลิป | [Sales Script]: ข้อมูลปิดการขายทางแชท",
-      "links": []
-    },
-    {
-      "id": "t-1791963001892",
-      "title": "Final Model กับ สถานที่",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "คุยเรื่องค่าใช้จ่ายในการใช้สถานที่",
-      "links": []
-    },
-    {
-      "id": "t-1791962919272",
-      "title": "ทำเรื่องเบิกจ่ายงบดำเนินงาน + ประสานงานสถานที่และเช็คลิสต์อุปกรณ์ครบชุด",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 5,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "[Payment Items]: รายการเบิกจ่ายงบ | [Suppliers]: ประสานงานสั่งของ |",
-      "links": []
-    },
-    {
-      "id": "t-1791962804021",
-      "title": "วางตาราง Content ขาย บรีฟและตามงานกราฟิกให้ทันเวลา",
-      "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-23",
       "advanceDays": 3,
       "assigneeId": "mem-looktan",
-      "status": "briefing_graphic",
+      "deadline": "2026-12-30",
+      "id": "t-1796015185425",
+      "notes": "",
       "priority": "medium",
-      "notes": "[Content Pillar]: โพสต์ขาย/ให้ความรู้ | [Headline]: พาดหัวบนภาพ | [Graphic Spec]: ขนาดภาพและโทนสี | [Publish Date]: วันเวลาลงโพสต์",
+      "projectId": "proj-1796197955134",
+      "startDate": "2026-12-30",
+      "status": "todo",
+      "title": "SHORT CLIP | Happy New Year",
       "links": []
     },
     {
-      "id": "t-1791962738729",
-      "title": "สรุปแผนกลยุทธ์ Creative Program + ประมาณการงบและรายได้เสนอผู้ใหญ่",
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-12-28",
+      "id": "t-1796015009841",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1796197955134",
+      "startDate": "2026-12-28",
+      "status": "todo",
+      "title": "รวม RECAP of The Year",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-12-24",
+      "id": "t-1796014875770",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1796197955134",
+      "startDate": "2026-12-24",
+      "status": "todo",
+      "title": "Short Clip Beer Chirstmas",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-12-14",
+      "id": "t-1796014426619",
+      "notes": "",
+      "priority": "medium",
       "projectId": "proj-1791962700701",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "in_progress",
-      "priority": "medium",
-      "notes": "[Objective]: สรุปแผน Creative Program | [Target]: จำนวนคน/ยอดขาย | [Budget]: งบที่ต้องให้แม็คขออนุมัติ | [Deliverable]: สไลด์นำเสนอผู้ใหญ่",
+      "startDate": "2026-12-14",
+      "status": "todo",
+      "title": "ภาพบรรยากาศ Boot Camp SS4",
       "links": []
     },
     {
-      "id": "t-1791962624751",
-      "title": "ทำตารางวัน โพส Content พิเศษ",
-      "projectId": "proj-1791962400821",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-23",
       "advanceDays": 3,
       "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "กระตุ้นยอดขาย",
-      "links": []
-    },
-    {
-      "id": "t-1791962545016",
-      "title": "คิด Content เพื่อนำเสนอ Fresh Hop Clip/เขียน",
-      "projectId": "proj-1791962400821",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "in_progress",
-      "priority": "medium",
+      "deadline": "2026-12-09",
+      "id": "t-1796014187970",
       "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791962465522",
-      "title": "สรุป Special Ins. และ หลักสูตรพิเศษ",
-      "projectId": "proj-1791962400821",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-16",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "in_progress",
       "priority": "medium",
-      "notes": "เพื่อเตรียมอุปกรณ์ และ เอกสารการเรียน",
-      "links": []
-    },
-    {
-      "id": "t-1791962346781",
-      "title": "คิด Content ทัวร์ ดูงาน เวียดนาม",
-      "projectId": "proj-1791962273950",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-26",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เพื่อวางแผนการเดินทางที่ เวียดนาม",
-      "links": []
-    },
-    {
-      "id": "t-1791962168921",
-      "title": "ทำ Checklist อุปกรณ์ 2 หลักสูตร",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791962090569",
-      "title": "เตรียมอุปกรณ์ และ สถานที่",
-      "projectId": "proj-1791961989238",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-16",
-      "advanceDays": 1,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791962059240",
-      "title": "เตรียมอุปกรณ์ และประสานงานกับลูกค้า",
-      "projectId": "proj-1791961989238",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-16",
-      "advanceDays": 1,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791961757008",
-      "title": "Post Social media ประกาศวันงาน",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-15",
-      "advanceDays": 3,
-      "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791961596603",
-      "title": "Event Date Brewing Class",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-24",
-      "deadline": "2026-10-24",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791961561754",
-      "title": "Event Date Off flavor Class & Beer testing",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-23",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791961518962",
-      "title": "Event date",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-11-07",
-      "deadline": "2026-11-07",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "วันจัดงาน",
-      "links": []
-    },
-    {
-      "id": "t-1791961369241",
-      "title": "คิด content Clip on Tour",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "[Video Hook]: ประเด็นเปิดคลิป | [Duration/Platform]: Reels/TikTok 45-60s |",
-      "links": []
-    },
-    {
-      "id": "t-1791961267211",
-      "title": "วางตาราง Content เขียนโพสต์ Social Media",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "[Content Pillar]: ให้ความรู้ | [Headline]: พาดหัวบนภาพ |",
-      "links": []
-    },
-    {
-      "id": "t-1791961110578",
-      "title": "ประสานงานเรื่องการลงเบียร์ MDC ที่ร้าน The Lost Boy Club",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เพื่อนำไปเตรียมข้อมูลในการพูดเรื่องสินค้า",
-      "links": []
-    },
-    {
-      "id": "t-1791961020387",
-      "title": "ทำเรื่องเชิญ นักศึกษา หรือ อาจารย์ มาร่วมในหลักสูตร",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-14",
-      "deadline": "2026-10-20",
-      "advanceDays": 5,
-      "assigneeId": "mem-matt",
-      "status": "in_progress",
-      "priority": "medium",
-      "notes": "สรุปความสำคัญของแต่ละคนที่เชิญมา และ คิดการทำ content ในการสื่อสารออกไป",
-      "links": []
-    },
-    {
-      "id": "t-1791960936004",
-      "title": "คิดกิมมิคหลักสูตร + เตรียมสูตรต้มเบียร์",
-      "projectId": "proj-1791960864837",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 5,
-      "assigneeId": "mem-oak",
-      "status": "in_progress",
-      "priority": "medium",
-      "notes": "[Gimmick/Recipe]: จุดเด่นสูตรเบียร์และคลาส",
-      "links": []
-    },
-    {
-      "id": "t-1791960795645",
-      "title": "Final Artwork ชิ้นงานทั้งหมดของ Project",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-14",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เพื่อให้แพ็คสั่งผลิต",
-      "links": []
-    },
-    {
-      "id": "t-1791960743096",
-      "title": "สั่งผลิตของที่ใช้ในงาน",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-20",
-      "deadline": "2026-10-23",
-      "advanceDays": 3,
-      "assigneeId": "mem-pack",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "",
-      "links": []
-    },
-    {
-      "id": "t-1791960691075",
-      "title": "ทำคลิป Pormote กิจกรรม",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-pla",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "วางแผนการผลิต และการ ลงคลิป ตาม timeline",
-      "links": []
-    },
-    {
-      "id": "t-1791960643972",
-      "title": "แผนการ Promote และทำ content",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-looktan",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "ทำแผนการ promote ตารางงานคุยกับ influencer แลแผน content",
-      "links": []
-    },
-    {
-      "id": "t-1791960540519",
-      "title": "คุยรายละเอียด Model กับสถานที่",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-14",
-      "deadline": "2026-10-15",
-      "advanceDays": 3,
-      "assigneeId": "mem-matt",
-      "status": "in_progress",
-      "priority": "medium",
-      "notes": "คุยเรื่องการจำหน่ายเบียร์ และ plan งาน",
-      "links": []
-    },
-    {
-      "id": "t-1791960454909",
-      "title": "ทำ Check list ของในงานทั้งหมด",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-15",
-      "deadline": "2026-10-20",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
-      "status": "todo",
-      "priority": "medium",
-      "notes": "เพื่อดำเนินงานต่อ ในขั้นตอนการสั่งซื้อ หรือ ผลิต",
-      "links": []
-    },
-    {
-      "id": "t-1791960346490",
-      "title": "Art Work Poster",
-      "projectId": "proj-1791960176350",
-      "startDate": "2026-10-09",
-      "deadline": "2026-10-15",
-      "advanceDays": 3,
-      "assigneeId": "mem-oak",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-12-09",
       "status": "done",
-      "priority": "high",
-      "notes": "Poster สำหรับ Online และ Offline",
+      "title": "Post สัมภาษณ์ K.Hen Boot camp (กระตุ้น)",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-11-27",
+      "id": "t-1795761151251",
       "links": [
         {
-          "label": "Presentation Project",
-          "url": "https://www.canva.com/design/DAHV6B6TGsM/EObcxd_C1SyuNMgOgMswIw/edit"
+          "label": "ไฟล์บรีฟ / เอกสารแนบ",
+          "url": "https://www.facebook.com/share/r/1ZiWMJ3r2D/"
         }
-      ]
+      ],
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-11-27",
+      "status": "done",
+      "title": "CLIP 3 การเลือกยีสต์ Boot camp"
     },
     {
-      "id": "t-1792032058819-0",
-      "title": "[Corporate E-Learning] คิดโครงสร้าง Creative Program & สรุปแผนให้แม็คเสนอผู้ใหญ่",
-      "projectId": "proj-1792032058818",
-      "assigneeId": "mem-matt",
-      "startDate": "2026-11-25",
-      "deadline": "2026-11-29",
       "advanceDays": 3,
-      "status": "in_progress",
-      "priority": "high",
-      "notes": "01 // STRATEGY — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-11-19",
+      "id": "t-1794889227568",
+      "links": [
+        {
+          "label": "ไฟล์บรีฟ / เอกสารแนบ",
+          "url": "https://www.facebook.com/share/v/195Pb8XFbT/"
+        }
+      ],
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-11-19",
+      "status": "done",
+      "title": "Long Clip - Boot Camp (กระตุ้น 2)"
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-11-18",
+      "id": "t-1794479722152",
+      "links": [
+        {
+          "label": "ไฟล์บรีฟ / เอกสารแนบ",
+          "url": "https://www.facebook.com/share/r/1A1qvff3U9/"
+        }
+      ],
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-11-18",
+      "status": "done",
+      "title": "Short Clip - Boot Camp (กระตุ้น 1)"
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-11-09",
+      "id": "t-1793607512386",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-11-09",
+      "status": "done",
+      "title": "Clip กระตุ้น  Boot camp (1)",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-10-30",
+      "id": "t-1793605578924",
+      "links": [
+        {
+          "label": "ลิงก์ไฟล์แนบ",
+          "url": "https://www.facebook.com/share/p/1DP2fyvQBy/"
+        }
+      ],
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1792032223387",
+      "startDate": "2026-10-30",
+      "status": "done",
+      "title": "Congratulations - Asia Beer Championship 2026"
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-10-28",
+      "id": "t-1793605266260",
+      "links": [
+        {
+          "label": "ลิงก์ไฟล์แนบ",
+          "url": "https://www.facebook.com/UdomkatiBrewingAcademy/posts/pfbid02gfiVBZHrvsrvZmRUerWZzVq5dH39UyLVhtRipgym6PhjH8HDZfe3uKfb49As8TnCl?rdid=yDWj40EC37zBYnbE#"
+        }
+      ],
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-28",
+      "status": "done",
+      "title": "ประกาศขายคลาส Bootcamp SS4"
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-10-10",
+      "id": "t-1793603871891",
+      "links": [
+        {
+          "label": "ลิงก์ไฟล์แนบ",
+          "url": "https://www.facebook.com/reel/2469918860483491"
+        }
+      ],
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1792032223387",
+      "startDate": "2026-10-10",
+      "status": "done",
+      "title": "UDK ON TOUR! 📍 SANDPORT LAGER FEST ’26"
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-pla",
+      "deadline": "2026-11-09",
+      "id": "t-1792032417164",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1792032223387",
+      "startDate": "2026-10-30",
+      "status": "done",
+      "title": "คลิปสั้น Knowledge ลง ช่องทางอื่นๆ",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-pla",
+      "deadline": "2026-11-17",
+      "id": "t-1792032370806",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1792032223387",
+      "startDate": "2026-10-26",
+      "status": "done",
+      "title": "ส่งคลิป Youtube ให้ Editor ใส่ Effect",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-matt",
+      "deadline": "2026-11-12",
+      "id": "t-1792032327105",
+      "notes": "ทำคลิปลง Youtube",
+      "priority": "medium",
+      "projectId": "proj-1792032223387",
+      "startDate": "2026-10-15",
+      "status": "done",
+      "title": "ตัดต่อ Clip Non-Effect [Long]",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-matt",
+      "deadline": "2026-11-29",
+      "id": "t-1792032058819-0",
       "links": [
         {
           "label": "ไฟล์บรีฟกลยุทธ์หลัก",
           "url": "https://docs.google.com/document/d/1O2EUyvj87gWdmRvV9i-lvPjvlZ0H19SivAJ_4SYqkmY/edit?tab=t.0#heading=h.y8l60p63hi3n"
         }
-      ]
+      ],
+      "notes": "01 // STRATEGY — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "priority": "high",
+      "projectId": "proj-1792032058818",
+      "startDate": "2026-11-25",
+      "status": "done",
+      "title": "[Corporate E-Learning] คิดโครงสร้าง Creative Program & สรุปแผนให้แม็คเสนอผู้ใหญ่"
     },
     {
-      "id": "t-1792032058819-1",
-      "title": "[Corporate E-Learning] คุยกับผู้ใหญ่เพื่อ Approve โปรเจกต์และอนุมัติงบประมาณ",
-      "projectId": "proj-1792032058818",
-      "assigneeId": "mem-mac",
-      "startDate": "2026-11-29",
-      "deadline": "2026-12-03",
       "advanceDays": 3,
-      "status": "todo",
-      "priority": "high",
-      "notes": "02 // APPROVAL — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "assigneeId": "mem-mac",
+      "deadline": "2026-12-08",
+      "id": "t-1792032058819-1",
       "links": [
         {
           "label": "เอกสารขออนุมัติงบ",
           "url": "https://docs.google.com/document/d/1O2EUyvj87gWdmRvV9i-lvPjvlZ0H19SivAJ_4SYqkmY/edit?tab=t.0#heading=h.y8l60p63hi3n"
         }
-      ]
+      ],
+      "notes": "02 // APPROVAL — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "priority": "high",
+      "projectId": "proj-1792032058818",
+      "startDate": "2026-11-29",
+      "status": "done",
+      "title": "[Corporate E-Learning] คุยกับผู้ใหญ่เพื่อ Approve โปรเจกต์และอนุมัติงบประมาณ"
     },
     {
-      "id": "t-1792032058819-2",
-      "title": "[Corporate E-Learning] คิดกิมมิค+ เขียนสคิป + หาช่องทางการลงคลิป",
-      "projectId": "proj-1792032058818",
-      "assigneeId": "mem-oak",
-      "startDate": "2026-12-03",
-      "deadline": "2026-12-10",
       "advanceDays": 5,
-      "status": "briefing_graphic",
-      "priority": "high",
-      "notes": "03 // BREW & ART — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "assigneeId": "mem-matt",
+      "deadline": "2026-12-18",
+      "id": "t-1792032058819-2",
       "links": [
         {
           "label": "บรีฟ Artwork & สูตรเบียร์",
           "url": "https://docs.google.com/document/d/1O2EUyvj87gWdmRvV9i-lvPjvlZ0H19SivAJ_4SYqkmY/edit?tab=t.0#heading=h.y8l60p63hi3n"
         }
-      ]
+      ],
+      "notes": "03 // BREW & ART — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "priority": "high",
+      "projectId": "proj-1792032058818",
+      "startDate": "2026-12-03",
+      "status": "briefing_graphic",
+      "title": "[Corporate E-Learning] คิดกิมมิค+ เขียนสคิป + หาช่องทางการลงคลิป"
     },
     {
-      "id": "t-1792032058819-3",
-      "title": "[Corporate E-Learning] ถ่าย/ตัดต่อ Content Clip โปรโมต + บรีฟกราฟิกปกคลิป",
-      "projectId": "proj-1792032058818",
-      "assigneeId": "mem-pla",
-      "startDate": "2026-12-11",
-      "deadline": "2026-12-18",
       "advanceDays": 3,
-      "status": "todo",
-      "priority": "high",
-      "notes": "05 // CLIP & SALES — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "assigneeId": "mem-pla",
+      "deadline": "2027-01-05",
+      "id": "t-1792032058819-3",
       "links": [
         {
           "label": "บรีฟ Content Clip & สคริปต์ขาย",
           "url": "https://docs.google.com/document/d/1O2EUyvj87gWdmRvV9i-lvPjvlZ0H19SivAJ_4SYqkmY/edit?tab=t.0#heading=h.y8l60p63hi3n"
         }
-      ]
+      ],
+      "notes": "05 // CLIP & SALES — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "priority": "high",
+      "projectId": "proj-1792032058818",
+      "startDate": "2026-12-11",
+      "status": "todo",
+      "title": "[Corporate E-Learning] ถ่าย/ตัดต่อ Content Clip โปรโมต + บรีฟกราฟิกปกคลิป"
     },
     {
-      "id": "t-1792032058819-4",
-      "title": "[Corporate E-Learning] ดูแลบัญชีเบิกจ่ายงบประมาณ + ประสานงานและเตรียมอุปกรณ์วันงานจริง",
-      "projectId": "proj-1792032058818",
-      "assigneeId": "mem-pack",
-      "startDate": "2026-12-13",
-      "deadline": "2026-12-22",
       "advanceDays": 5,
-      "status": "todo",
-      "priority": "high",
-      "notes": "06 // OPS & BUDGET — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "assigneeId": "mem-pack",
+      "deadline": "2026-12-22",
+      "id": "t-1792032058819-4",
       "links": [
         {
           "label": "ใบเบิกจ่าย & เช็คลิสต์อุปกรณ์",
           "url": "https://docs.google.com/document/d/1O2EUyvj87gWdmRvV9i-lvPjvlZ0H19SivAJ_4SYqkmY/edit?tab=t.0#heading=h.y8l60p63hi3n"
         }
-      ]
+      ],
+      "notes": "06 // OPS & BUDGET — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "priority": "high",
+      "projectId": "proj-1792032058818",
+      "startDate": "2026-12-13",
+      "status": "todo",
+      "title": "[Corporate E-Learning] ดูแลบัญชีเบิกจ่ายงบประมาณ + ประสานงานและเตรียมอุปกรณ์วันงานจริง"
     },
     {
-      "id": "t-1792032058819-5",
-      "title": "[Corporate E-Learning] แมทตรวจเช็คความพร้อมรวมทั้งทีมโค้งสุดท้ายก่อนวันงานจริง",
-      "projectId": "proj-1792032058818",
-      "assigneeId": "mem-matt",
-      "startDate": "2026-12-22",
-      "deadline": "2026-12-25",
       "advanceDays": 3,
-      "status": "todo",
-      "priority": "high",
-      "notes": "07 // FINAL CHECK — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "assigneeId": "mem-matt",
+      "deadline": "2026-12-25",
+      "id": "t-1792032058819-5",
       "links": [
         {
           "label": "ตารางรันงานวันจริง",
           "url": "https://docs.google.com/document/d/1O2EUyvj87gWdmRvV9i-lvPjvlZ0H19SivAJ_4SYqkmY/edit?tab=t.0#heading=h.y8l60p63hi3n"
         }
-      ]
+      ],
+      "notes": "07 // FINAL CHECK — สร้างจากระบบวิเคราะห์แผนงาน AI",
+      "priority": "high",
+      "projectId": "proj-1792032058818",
+      "startDate": "2026-12-22",
+      "status": "todo",
+      "title": "[Corporate E-Learning] แมทตรวจเช็คความพร้อมรวมทั้งทีมโค้งสุดท้ายก่อนวันงานจริง"
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-mac",
+      "deadline": "2026-10-26",
+      "id": "t-1791972910997",
+      "notes": "[Decision Needed]: ขออนุมัติโครงการและงบประมาณ | [Budget Amount]: ระบุยอดเงิน | [Next Step]: ส่งต่อให้แพ็คเบิกจ่ายทันทีที่อนุมัติ",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-23",
+      "status": "done",
+      "title": "นำเสนอผู้ใหญ่เพื่อ Approve โปรเจกต์และอนุมัติงบประมาณดำเนินงาน",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-pack",
+      "deadline": "2026-12-07",
+      "id": "t-1791971191776",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-12-07",
+      "status": "done",
+      "title": "CF ทีมงาน และ Instrucror",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-oak",
+      "deadline": "2026-12-09",
+      "id": "t-1791971148125",
+      "notes": "",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-12-09",
+      "status": "done",
+      "title": "Recheck อุปกรณ์ การสอน",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-pack",
+      "deadline": "2026-12-13",
+      "id": "t-1791968014590",
+      "notes": "Special Session by Partner",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-12-13",
+      "status": "done",
+      "title": "ตรวจค่าการ Fermentation , Dry hop , Yeast & Special Session",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-oak",
+      "deadline": "2026-12-12",
+      "id": "t-1791967779159",
+      "notes": "เตรียมอุปกรณ์ วัตถุดิบ ในการต้มเบียร์",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-12-12",
+      "status": "done",
+      "title": "Brewing Date",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-matt",
+      "deadline": "2026-12-11",
+      "id": "t-1791967712069",
+      "notes": "สอนเรื่องเครื่องจักร และ ดูสถานที่",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-12-11",
+      "status": "done",
+      "title": "Onsite ดู Location",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-matt",
+      "deadline": "2026-10-26",
+      "id": "t-1791963121951",
+      "notes": "ทำงบประมาณ และแผนระยะเวลาการยิง ads",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-21",
+      "status": "done",
+      "title": "วางแผนการยิง ads",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-pla",
+      "deadline": "2026-11-06",
+      "id": "t-1791963080094",
+      "notes": "[Video Hook]: ประเด็นเปิดคลิป | [Duration/Platform]: Reels/TikTok 45-60s | [Graphic Cover]: บรีฟปกคลิป | [Sales Script]: ข้อมูลปิดการขายทางแชท",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-19",
+      "status": "done",
+      "title": "ตัดต่อ Content Clip โปรโมตหลักสูตร + บรีฟปกคลิปกราฟิก + เตรียมสคริปต์ตอบแชทขาย",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-oak",
+      "deadline": "2026-10-20",
+      "id": "t-1791963001892",
+      "links": [
+        {
+          "label": "ไฟล์บรีฟ / เอกสารแนบ",
+          "url": "https://canva.link/zc3gsahtaurmxst"
+        }
+      ],
+      "notes": "คุยเรื่องค่าใช้จ่ายในการใช้สถานที่",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-15",
+      "status": "done",
+      "title": "Final Model กับ สถานที่"
+    },
+    {
+      "advanceDays": 5,
+      "assigneeId": "mem-pack",
+      "deadline": "2026-11-16",
+      "id": "t-1791962919272",
+      "notes": "[Payment Items]: รายการเบิกจ่ายงบ | [Suppliers]: ประสานงานสั่งของ |",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-21",
+      "status": "done",
+      "title": "ทำเรื่องเบิกจ่ายงบดำเนินงาน",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-looktan",
+      "deadline": "2026-10-27",
+      "id": "t-1791962804021",
+      "notes": "[Content Pillar]: โพสต์ขาย/ให้ความรู้ | [Headline]: พาดหัวบนภาพ | [Graphic Spec]: ขนาดภาพและโทนสี | [Publish Date]: วันเวลาลงโพสต์",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-19",
+      "status": "done",
+      "title": "วางตาราง Content ขาย บรีฟและตามงานกราฟิกให้ทันเวลา",
+      "links": []
+    },
+    {
+      "advanceDays": 3,
+      "assigneeId": "mem-matt",
+      "deadline": "2026-10-26",
+      "id": "t-1791962738729",
+      "notes": "[Objective]: สรุปแผน Creative Program | [Target]: จำนวนคน/ยอดขาย | [Budget]: งบที่ต้องให้แม็คขออนุมัติ | [Deliverable]: สไลด์นำเสนอผู้ใหญ่",
+      "priority": "medium",
+      "projectId": "proj-1791962700701",
+      "startDate": "2026-10-21",
+      "status": "done",
+      "title": "สรุปแผนกลยุทธ์ Creative Program + ประมาณการงบและรายได้เสนอผู้ใหญ่",
+      "links": []
     }
   ]
 };
     /*__PORTABLE_EMBEDDED_STATE_END__*/
 
+    const GR = { know:['Knowledge (คลาสเบียร์/บาร์)','prod','KN'], work:['Workshop (Event/Craft lover)','prod','WS'], sell:['ขายคลาส & Workshop','content','SL'], read:['อ่านเล่น/ความรู้ (เพิ่มผู้ติดตาม)','content','RD'] };
+    const TL = { prod:'Production', content:'Content' };
+    const PAL = ['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#46a5a5','#f032e6','#a3b800','#008080','#9a6324','#800000','#808000','#000075','#e8a0bf','#2f9e44','#ff6f61','#6b5b95','#00a6d6','#b8860b','#5c7a29','#c2185b','#37474f','#ff9800','#7b1fa2','#0097a7','#8d6e63','#d32f2f','#1976d2','#689f38','#fbc02d'];
+    const CH_KEYS = [['ig','IG'],['fb','Facebook'],['line','LINE'],['ref','แนะนำ'],['other','อื่นๆ']];
+    let yearViewYear = new Date().getFullYear(), yearGrp = '', archYear = 'all';
     let lastSavedTimeStr = '';
     let realtimeSaveTimer = null;
     let modalUndoPushedSession = false;
@@ -2839,6 +2515,8 @@
         m.color = m.color || '#5C6B73';
       });
       st.members = ms;
+      st.aprojects = Array.isArray(st.aprojects) ? st.aprojects : [];
+      st.atasks = Array.isArray(st.atasks) ? st.atasks : [];
       const okColor = c => /^#[0-9a-f]{3,8}$/i.test(c || '');
       ms.forEach(m => { if (!okColor(m.color)) m.color = '#5C6B73'; });
       (st.projects || []).forEach(pr => { if (!okColor(pr.color)) pr.color = '#5C6B73'; });
@@ -3247,7 +2925,7 @@
     function switchMainTab(tab) {
       if (tab === 'ai-planner' && !perm.isAdmin()) tab = 'overview';
       currentMainTab = tab;
-      ['overview', 'calendar', 'tasks', 'ai-planner', 'brief-guide'].forEach(t => {
+      ['overview', 'calendar', 'tasks', 'ai-planner', 'brief-guide', 'year', 'archive'].forEach(t => {
         const sec = document.getElementById(`view-${t}`);
         if (sec) sec.classList.toggle('hidden', t !== tab);
 
@@ -3275,7 +2953,7 @@
       renderOverviewTab();
       renderCalendar();
       renderTasksView();
-      renderBriefGuideTab();
+      renderBriefGuideTab(); renderYearView(); renderArchiveView();
       updateUndoUI();
     }
 
@@ -3319,7 +2997,7 @@
               <div class="group flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-[#EAE7DF] dark:hover:bg-[#252422] text-xs transition">
                 <button onclick="filterByProject('${p.id}')" class="flex items-center gap-2 min-w-0 flex-1 text-left">
                   <span class="w-2.5 h-2.5 rounded-sm border border-[#1E1E1E] shrink-0" style="background:${p.color}"></span>
-                  <span class="truncate font-semibold">${escapeHtml(p.name)}</span>
+                  <span class="truncate font-semibold">${p.code ? `<span class="font-mono text-[10px] opacity-60">${escapeHtml(p.code)}</span> ` : ''}${escapeHtml(p.name)}</span>
                 </button>
                 <div class="flex items-center gap-1">
                   <span class="text-[10px] font-mono text-[#6E6A63] group-hover:hidden">${count}</span>
@@ -3477,6 +3155,7 @@
         `;
       }
 
+      renderEventStrip();
       const chipsEl = document.getElementById('kpi-project-chips');
       if (chipsEl) {
         if (appState.projects.length === 0) {
@@ -3556,7 +3235,7 @@
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
-                      <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white border border-[#1E1E1E] shrink-0" style="background:${p.color}">P0${idx + 1}</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white border border-[#1E1E1E] shrink-0" style="background:${p.color}">${escapeHtml(p.code || 'P0' + (idx + 1))}</span>
                       <h4 onclick="filterByProject('${p.id}')" class="font-extrabold text-sm sm:text-base truncate cursor-pointer hover:text-[#C86D51]">${escapeHtml(p.name)}</h4>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
@@ -3569,14 +3248,14 @@
                     </div>
                   </div>
                   <div class="text-[11px] text-[#6E6A63] flex items-center justify-between font-mono">
-                    <span>${escapeHtml(p.category || 'PROJECT')}</span>
-                    <span>TARGET // <strong class="text-[#1E1E1E] dark:text-white">${formatThaiDateShort(p.targetDate)}</strong></span>
+                    <span>${escapeHtml(GR[p.grp] ? GR[p.grp][0] : (p.category || 'PROJECT'))}</span>
+                    <span>⭐ EVENT // <strong class="text-[#1E1E1E] dark:text-white">${evRange(p)}</strong></span>
                   </div>
                 </div>
 
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-[11px] font-mono">
-                    <span class="text-[#6E6A63]">PROGRESS (${pDone}/${pTasks.length})</span>
+                    <span class="text-[#6E6A63]">PROGRESS (${pDone}/${pTasks.length})${salesMini(p)}</span>
                     <span class="font-extrabold">${pct}%</span>
                   </div>
                   <div class="w-full h-2.5 rounded-full bg-[#EAE7DF] dark:bg-[#1E1E1C] border border-[#1E1E1E] overflow-hidden">
@@ -3585,7 +3264,9 @@
                 </div>
 
                 <div class="flex items-center justify-between pt-3 border-t border-[#D5D0C5] dark:border-[#383632] text-xs">
-                  <button onclick="filterByProject('${p.id}')" class="font-bold hover:text-[#C86D51] text-[11px]">ดูตารางงานโปรเจกต์นี้ &rarr;</button>
+                  <button onclick="filterByProject('${p.id}')" class="font-bold hover:text-[#C86D51] text-[11px]">ดูงาน &rarr;</button>
+                  ${p.grp === 'sell' ? `<button onclick="openSalesModal('${p.id}')" class="admin-only text-[11px] font-bold text-[#76885B] hover:underline">💰 ยอดขาย</button>` : ''}
+                  <button onclick="archiveProject('${p.id}')" class="admin-only text-[11px] font-bold hover:text-[#C86D51]">📦 เก็บเข้าคลัง</button>
                   <button onclick="openDeleteProjectModal('${p.id}')" class="admin-only text-[#C86D51] hover:underline text-[11px] font-bold flex items-center gap-1">
                     <i class="ph-bold ph-trash"></i> ลบ
                   </button>
@@ -3639,6 +3320,212 @@
     // ==========================================
     // TAB 5: BRIEF TEMPLATE GUIDE RENDERING
     // ==========================================
+    // ==========================================
+    // V3: GROUPS, EVENT DATES, UNIQUE COLORS, SALES, ARCHIVE
+    // ==========================================
+    function allProjects() { return appState.projects.concat(appState.aprojects || []); }
+    function nextProjCode(g) { const n = allProjects().filter(p => p.grp === g).reduce((m, p) => Math.max(m, parseInt((p.code || '').split('-')[1]) || 0), 0) + 1; return GR[g][2] + '-' + String(n).padStart(2, '0'); }
+    function codeFor(id, g) { const p = appState.projects.find(x => x.id === id); if (!g) return ''; return p && p.grp === g && p.code ? p.code : nextProjCode(g); }
+    function usedColors(id) { return allProjects().filter(p => p.id !== id).map(p => (p.color || '').toLowerCase()); }
+    function colorClash(id, c) { const f = allProjects().find(p => p.id !== id && (p.color || '').toLowerCase() === String(c).toLowerCase()); return f ? f.name : ''; }
+    function evInfo(p) { const l = p.link && allProjects().find(x => x.id === p.link); const b = l || p; return { start: b.targetDate || '', end: b.endDate || b.targetDate || '' }; }
+    function evRange(p) { const e = evInfo(p); if (!e.start) return 'ยังไม่ระบุ'; return formatThaiDateShort(e.start) + (e.end && e.end !== e.start ? ' – ' + formatThaiDateShort(e.end) : ''); }
+    function daysTo(d) { return Math.round((new Date(d + 'T00:00:00') - new Date(getOffsetDateStr(0) + 'T00:00:00')) / 864e5); }
+    const fmtB = n => Number(n || 0).toLocaleString('th-TH');
+    function salesOf(p) { const s = p.sales || {}; return { seats: +s.seats || 0, pk: Array.isArray(s.pk) ? s.pk : [], cost: +s.cost || 0, sponsor: +s.sponsor || 0, free: !!s.free, ch: s.ch || {} }; }
+    function salesCalc(p) { const s = salesOf(p); const reg = s.pk.reduce((a, x) => a + (+x.qty || 0), 0); const rev = s.pk.reduce((a, x) => a + (+x.price || 0) * (+x.qty || 0), 0) + s.sponsor; return { ...s, reg, rev, profit: rev - s.cost, fill: s.seats ? Math.round(reg * 100 / s.seats) : 0 }; }
+    function salesMini(p) { if (p.grp !== 'sell') return ''; const c = salesCalc(p); return (c.reg || c.seats) ? ` • 💰 ${c.reg}/${c.seats || '?'} ที่นั่ง • ฿${fmtB(c.rev)}` : ''; }
+
+    function readProjExtra(id) {
+      const g = document.getElementById('pj-grp')?.value || '';
+      return { grp: g, code: codeFor(id, g), endDate: document.getElementById('pj-end')?.value || '', link: g === 'sell' ? (document.getElementById('pj-link')?.value || '') : '' };
+    }
+
+    function renderProjExtra(projId) {
+      const colorEl = document.getElementById('form-project-color');
+      const wrap = colorEl.closest('.grid').parentElement;
+      let box = document.getElementById('proj-extra-fields');
+      if (!box) { box = document.createElement('div'); box.id = 'proj-extra-fields'; box.className = 'space-y-3 pt-3 border-t border-[#D5D0C5]'; wrap.appendChild(box); }
+      const p = projId ? appState.projects.find(x => x.id === projId) : null;
+      const g = p ? (p.grp || '') : 'know';
+      if (!projId) { const free = PAL.find(c => !usedColors('').includes(c)); if (free) colorEl.value = free; }
+      const used = usedColors(projId || '');
+      const prods = appState.projects.filter(x => (x.grp === 'know' || x.grp === 'work') && x.id !== projId);
+      box.innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="col-span-2"><label class="block text-xs font-bold mb-1">ทีม / กลุ่มโปรเจกต์ <span class="font-mono text-[#C86D51]" id="pj-code">${codeFor(projId || '', g) || '-'}</span></label>
+            <select id="pj-grp" onchange="onPjGrpChange()" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-semibold"><option value="">— ยังไม่จัดกลุ่ม —</option>${Object.entries(GR).map(([k, v]) => `<option value="${k}" ${g === k ? 'selected' : ''}>${TL[v[1]]} · ${v[0]}</option>`).join('')}</select></div>
+          <div><label class="block text-xs font-bold mb-1">วันงานสิ้นสุด (ถ้าหลายวัน)</label><input id="pj-end" type="date" value="${p && p.endDate ? p.endDate : ''}" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-mono" /><div class="text-[10px] text-[#6E6A63] mt-0.5">วันเริ่ม = ช่อง "วันเป้าหมายหลัก" ด้านบน</div></div>
+          <div id="pj-link-wrap" style="display:${g === 'sell' ? 'block' : 'none'}"><label class="block text-xs font-bold mb-1">ผูกกับงาน Production</label>
+            <select id="pj-link" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2"><option value="">— ยังไม่ผูก —</option>${prods.map(x => `<option value="${x.id}" ${p && p.link === x.id ? 'selected' : ''}>${escapeHtml(x.code || '')} ${escapeHtml(x.name)}</option>`).join('')}</select></div>
+        </div>
+        <div><div class="flex items-center justify-between mb-1"><label class="text-xs font-bold">สีโปรเจกต์ (ห้ามซ้ำ)</label><button type="button" onclick="autoPickColor()" class="text-[11px] underline font-bold text-[#C86D51]">ให้ระบบเลือกสี</button></div>
+          <div id="pj-pal" class="flex flex-wrap gap-1.5">${PAL.map(c => { const u = used.includes(c); const owner = u ? (allProjects().find(x => x.id !== projId && (x.color || '').toLowerCase() === c) || {}).name : ''; return `<button type="button" data-c="${c}" ${u ? 'disabled' : ''} title="${u ? 'ใช้แล้ว: ' + escapeHtml(owner) : c}" onclick="setProjColor('${c}')" class="w-6 h-6 rounded-md border border-[#1E1E1E] ${u ? 'opacity-20 cursor-not-allowed' : ''} ${colorEl.value.toLowerCase() === c ? 'ring-2 ring-offset-2 ring-[#1E1E1E]' : ''}" style="background:${c}"></button>`; }).join('')}</div></div>`;
+    }
+    function onPjGrpChange() {
+      const g = document.getElementById('pj-grp').value, id = document.getElementById('form-project-id').value;
+      document.getElementById('pj-link-wrap').style.display = g === 'sell' ? 'block' : 'none';
+      document.getElementById('pj-code').textContent = codeFor(id, g) || '-';
+      handleProjectModalRealtimeEdit();
+    }
+    function setProjColor(c) {
+      document.getElementById('form-project-color').value = c;
+      document.querySelectorAll('#pj-pal button').forEach(b => b.classList.toggle('ring-2', b.dataset.c === c));
+      handleProjectModalRealtimeEdit();
+    }
+    function autoPickColor() { const id = document.getElementById('form-project-id').value; const f = PAL.find(c => !usedColors(id).includes(c)); if (f) setProjColor(f); }
+
+    function evBannerHtml(d) {
+      const f = document.getElementById('calendar-project-filter')?.value || 'all';
+      return appState.projects.filter(p => p.targetDate && !(p.grp === 'sell' && p.link) && d >= p.targetDate && d <= (p.endDate || p.targetDate) && (f === 'all' || f === p.id))
+        .map(p => `<div onclick="event.stopPropagation(); openProjectModal('${p.id}')" title="วันงาน: ${escapeHtml(p.name)}" class="px-1.5 py-1 rounded text-[10px] font-extrabold text-white border-2 border-[#1E1E1E] truncate cursor-pointer" style="background:${p.color}">⭐ ${escapeHtml(p.code || '')} ${escapeHtml(p.name)}</div>`).join('');
+    }
+
+    function renderEventStrip() {
+      const box = document.getElementById('event-strip'); if (!box) return;
+      const ev = appState.projects.filter(p => p.targetDate && !(p.grp === 'sell' && p.link) && daysTo(p.endDate || p.targetDate) >= 0).sort((a, b) => a.targetDate.localeCompare(b.targetDate)).slice(0, 8);
+      const ungr = appState.projects.filter(p => !p.grp);
+      const dup = appState.projects.filter(p => colorClash(p.id, p.color || ''));
+      const sug = appState.projects.filter(p => { const e = evInfo(p); return e.end && daysTo(e.end) < 0 && appState.tasks.filter(t => t.projectId === p.id && t.status !== 'done').length === 0; });
+      const nb = document.getElementById('nav-badge-archive'); if (nb) nb.textContent = (appState.aprojects || []).length;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-[1.5px] border-[#D5D0C5] dark:border-[#383632]">
+          <div><span class="text-[10px] font-mono uppercase tracking-widest text-[#C86D51] font-bold">EVENT DATE RADAR</span><h3 class="font-extrabold text-base sm:text-lg">⭐ วันงานที่กำลังมาถึงของทุกโปรเจกต์</h3></div>
+          <div class="flex gap-2"><button onclick="switchMainTab('year')" class="avant-btn-outline px-3 py-1.5 text-xs">📆 ภาพรวมทั้งปี</button><button onclick="switchMainTab('archive')" class="avant-btn-outline px-3 py-1.5 text-xs">📦 คลังโปรเจกต์ (${(appState.aprojects || []).length})</button></div>
+        </div>
+        <div class="flex gap-3 overflow-x-auto pb-1">${ev.length ? ev.map(p => {
+          const d = daysTo(p.targetDate), live = d <= 0 && daysTo(p.endDate || p.targetDate) >= 0;
+          const sells = appState.projects.filter(x => x.link === p.id).map(x => { const c = salesCalc(x); return `<div class="text-[11px] mt-1">💰 ${escapeHtml(x.code || '')} สมัคร <strong>${c.reg}/${c.seats || '?'}</strong>${c.seats ? ` (${c.fill}%)` : ''}</div>`; }).join('');
+          return `<div onclick="openProjectModal('${p.id}')" class="min-w-[210px] p-3.5 rounded-xl border-[1.5px] border-[#1E1E1E] cursor-pointer hover:-translate-y-0.5 transition bg-white dark:bg-[#252422]" style="border-top:6px solid ${p.color}">
+            <div class="flex items-center justify-between"><span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-white" style="background:${p.color}">${escapeHtml(p.code || 'EVENT')}</span><span class="text-[11px] font-mono font-extrabold ${d >= 0 && d <= 7 ? 'text-[#C86D51]' : ''}">${live ? 'กำลังจัดงาน' : d === 0 ? 'วันนี้!' : 'D-' + d}${[30, 14, 7, 1].includes(d) ? ' 🔔' : ''}</span></div>
+            <div class="font-extrabold text-sm mt-1.5 leading-snug">${escapeHtml(p.name)}</div>
+            <div class="text-[11px] text-[#6E6A63]">${GR[p.grp] ? TL[GR[p.grp][1]] : 'ยังไม่จัดกลุ่ม'} • ⭐ ${evRange(p)}</div>${sells}</div>`;
+        }).join('') : '<div class="text-xs text-[#6E6A63] p-3">ยังไม่มีโปรเจกต์ที่ตั้งวันงาน ใส่ "วันเป้าหมายหลัก" ในโปรเจกต์</div>'}</div>
+        ${sug.length ? `<div class="p-3 rounded-xl bg-[#76885B]/15 border-[1.5px] border-[#76885B] text-xs space-y-1.5"><div class="font-extrabold">📦 พ้นวันงานและงานเสร็จครบแล้ว — เก็บเข้าคลังไหม?</div>${sug.map(p => `<div class="flex items-center justify-between gap-2"><span class="truncate">${escapeHtml(p.code || '')} ${escapeHtml(p.name)}</span><button onclick="archiveProject('${p.id}')" class="admin-only px-3 py-1 rounded-full bg-[#1E1E1E] text-white font-bold text-[11px]">ยืนยันเก็บเข้าคลัง</button></div>`).join('')}</div>` : ''}
+        ${ungr.length ? `<div class="p-3 rounded-xl bg-[#D4B996]/30 border border-[#1E1E1E] text-xs"><strong>ยังไม่จัดกลุ่ม ${ungr.length} โปรเจกต์:</strong> ${ungr.map(p => `<button onclick="openProjectModal('${p.id}')" class="underline font-semibold mr-2">${escapeHtml(p.name)}</button>`).join('')}</div>` : ''}
+        ${dup.length ? `<div class="p-3 rounded-xl bg-[#C86D51]/15 border border-[#C86D51] text-xs"><strong>⚠ สีซ้ำกัน:</strong> ${dup.map(p => `<button onclick="openProjectModal('${p.id}')" class="underline font-semibold mr-2">${escapeHtml(p.name)}</button>`).join('')}</div>` : ''}`;
+    }
+
+    function yearShift(n) { yearViewYear += n; renderYearView(); }
+    function renderYearView() {
+      const el = document.getElementById('year-content'); if (!el) return;
+      const ps = allProjects().filter(p => p.targetDate && !(p.grp === 'sell' && p.link) && (!yearGrp || p.grp === yearGrp));
+      const mn = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+      el.innerHTML = `<div class="flat-card p-5 space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-[1.5px] border-[#1E1E1E]">
+        <div class="flex items-center gap-2"><button onclick="yearShift(-1)" class="w-9 h-9 rounded-full border-[1.5px] border-[#1E1E1E]">◀</button><h3 class="font-extrabold text-lg">ภาพรวมวันงานทั้งปี ${yearViewYear + 543}</h3><button onclick="yearShift(1)" class="w-9 h-9 rounded-full border-[1.5px] border-[#1E1E1E]">▶</button></div>
+        <select onchange="yearGrp=this.value; renderYearView()" class="bg-[#F7F6F2] dark:bg-[#1E1E1C] border-[1.5px] border-[#1E1E1E] rounded-full px-3.5 py-1.5 text-xs font-semibold"><option value="">ทุกทีม/กลุ่ม</option>${Object.entries(GR).filter(([k, v]) => v[1] === 'prod').map(([k, v]) => `<option value="${k}" ${yearGrp === k ? 'selected' : ''}>${TL[v[1]]} · ${v[0]}</option>`).join('')}</select></div>
+        ${mn.map((m, i) => {
+          const dn = new Date(yearViewYear, i + 1, 0).getDate(), ym = yearViewYear + '-' + String(i + 1).padStart(2, '0');
+          const evs = ps.filter(p => p.targetDate.slice(0, 7) <= ym && (p.endDate || p.targetDate).slice(0, 7) >= ym);
+          return `<div class="space-y-1.5"><div class="text-xs font-extrabold">${m} <span class="font-mono text-[#6E6A63] font-normal">${evs.length} งาน</span></div>
+            <div class="grid gap-px" style="grid-template-columns:repeat(${dn},minmax(0,1fr))">${Array.from({ length: dn }, (_, k) => { const d = ym + '-' + String(k + 1).padStart(2, '0'); const e = evs.find(p => d >= p.targetDate && d <= (p.endDate || p.targetDate)); return `<div title="${e ? escapeHtml((e.code || '') + ' ' + e.name) : d}" ${e ? `onclick="openProjectModal('${e.id}')"` : ''} class="h-6 text-[8px] text-center leading-6 ${e ? 'text-white cursor-pointer font-bold' : 'bg-[#EAE7DF]/60 dark:bg-[#252422] text-[#6E6A63]'}" style="${e ? 'background:' + e.color : ''}">${k + 1}</div>`; }).join('')}</div>
+            ${evs.map(p => `<div class="text-[11px]"><span class="px-1.5 rounded text-white font-mono text-[10px]" style="background:${p.color}">${escapeHtml(p.code || '')}</span> ${escapeHtml(p.name)} • ${evRange(p)}${p.archived || (appState.aprojects || []).some(x => x.id === p.id) ? ' <span class="opacity-60">(ในคลัง)</span>' : ''}</div>`).join('')}</div>`;
+        }).join('')}</div>`;
+    }
+
+    // ---------- SALES ----------
+    let salesDraft = null, salesPid = null;
+    function openSalesModal(pid) {
+      if (!perm.guard()) return;
+      const p = allProjects().find(x => x.id === pid); if (!p) return;
+      salesPid = pid; const s = salesOf(p);
+      salesDraft = JSON.parse(JSON.stringify({ seats: s.seats, pk: s.pk.length ? s.pk : [{ name: 'ปกติ', price: 0, qty: 0 }], cost: s.cost, sponsor: s.sponsor, free: s.free, ch: s.ch }));
+      renderSalesModal(); document.getElementById('sales-modal').classList.remove('hidden');
+    }
+    function closeSalesModal() { document.getElementById('sales-modal').classList.add('hidden'); }
+    function updateSalesTotals() {
+      const d = salesDraft, reg = d.pk.reduce((a, x) => a + (+x.qty || 0), 0), rev = d.pk.reduce((a, x) => a + (+x.price || 0) * (+x.qty || 0), 0) + (+d.sponsor || 0), profit = rev - (+d.cost || 0);
+      const chSum = CH_KEYS.reduce((a, k) => a + (+d.ch[k[0]] || 0), 0);
+      const el = document.getElementById('sl-tot'); if (!el) return;
+      el.innerHTML = `ผู้สมัคร <strong>${reg}</strong>/${d.seats || '?'} ที่นั่ง${d.seats ? ` (${Math.round(reg * 100 / d.seats)}%)` : ''} • รายได้ <strong>฿${fmtB(rev)}</strong> • ต้นทุน ฿${fmtB(d.cost)} • กำไร <strong class="${profit < 0 ? 'text-[#C86D51]' : 'text-[#76885B]'}">฿${fmtB(profit)}</strong>${chSum && chSum !== reg ? `<div class="text-[#C86D51] mt-1">⚠ ช่องทางรวม ${chSum} คน ไม่ตรงกับผู้สมัคร ${reg} คน</div>` : ''}`;
+    }
+    function renderSalesModal() {
+      const p = allProjects().find(x => x.id === salesPid), d = salesDraft;
+      document.getElementById('sales-modal-body').innerHTML = `
+        <div class="flex items-center justify-between pb-3 border-b-[1.5px] border-[#1E1E1E]"><div><span class="text-[10px] font-mono uppercase tracking-widest text-[#76885B] font-bold">CLASS SALES SUMMARY</span><h3 class="font-extrabold text-base">💰 สรุปยอดขาย: ${escapeHtml(p.name)}</h3></div><button onclick="closeSalesModal()" class="w-8 h-8 rounded-full border border-[#1E1E1E]">✕</button></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div><label class="block font-bold mb-1">ที่นั่งเป้าหมาย</label><input type="number" min="0" value="${d.seats}" oninput="salesDraft.seats=+this.value;updateSalesTotals()" class="w-full border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 bg-white dark:bg-[#252422]" /></div>
+          <div><label class="block font-bold mb-1">ต้นทุนรวม (บาท)</label><input type="number" min="0" value="${d.cost}" oninput="salesDraft.cost=+this.value;updateSalesTotals()" class="w-full border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 bg-white dark:bg-[#252422]" /></div>
+          <div class="col-span-2"><label class="block font-bold mb-1">โปรเจกต์ไม่ขาย (ฟรี/สปอนเซอร์) — เงินสปอนเซอร์ (บาท)</label><div class="flex gap-2 items-center"><input type="checkbox" ${d.free ? 'checked' : ''} onchange="salesDraft.free=this.checked" /><input type="number" min="0" value="${d.sponsor}" oninput="salesDraft.sponsor=+this.value;updateSalesTotals()" class="flex-1 border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 bg-white dark:bg-[#252422]" /></div></div>
+        </div>
+        <div class="space-y-2"><div class="flex items-center justify-between"><span class="font-extrabold">แพ็กเกจ / ราคา (Early Bird, ปกติ, กลุ่ม ฯลฯ)</span><button onclick="salesDraft.pk.push({name:'',price:0,qty:0});renderSalesModal()" class="avant-btn-outline px-3 py-1 text-[11px]">+ เพิ่มแพ็กเกจ</button></div>
+          ${d.pk.map((x, i) => `<div class="grid grid-cols-12 gap-2"><input value="${escapeHtml(x.name)}" placeholder="ชื่อแพ็กเกจ" oninput="salesDraft.pk[${i}].name=this.value" class="col-span-5 border border-[#1E1E1E] rounded-lg px-2 py-1.5 bg-white dark:bg-[#252422]" /><input type="number" min="0" value="${x.price}" placeholder="ราคา/คน" oninput="salesDraft.pk[${i}].price=+this.value;updateSalesTotals()" class="col-span-3 border border-[#1E1E1E] rounded-lg px-2 py-1.5 bg-white dark:bg-[#252422]" /><input type="number" min="0" value="${x.qty}" placeholder="จำนวนคน" oninput="salesDraft.pk[${i}].qty=+this.value;updateSalesTotals()" class="col-span-3 border border-[#1E1E1E] rounded-lg px-2 py-1.5 bg-white dark:bg-[#252422]" /><button onclick="salesDraft.pk.splice(${i},1);renderSalesModal()" class="col-span-1 text-[#C86D51] font-bold">✕</button></div>`).join('')}</div>
+        <div><div class="font-extrabold mb-1">ช่องทางที่ผู้สมัครมา (จำนวนคน)</div><div class="grid grid-cols-5 gap-2">${CH_KEYS.map(k => `<div><label class="block text-[10px] font-mono">${k[1]}</label><input type="number" min="0" value="${+d.ch[k[0]] || 0}" oninput="salesDraft.ch.${k[0]}=+this.value;updateSalesTotals()" class="w-full border border-[#1E1E1E] rounded-lg px-2 py-1.5 bg-white dark:bg-[#252422]" /></div>`).join('')}</div></div>
+        <div id="sl-tot" class="p-3 rounded-xl bg-[#EAE7DF] dark:bg-[#252422] border border-[#1E1E1E]"></div>
+        <div class="flex justify-end gap-2"><button onclick="closeSalesModal()" class="avant-btn-outline px-4 py-2">ยกเลิก</button><button onclick="saveSales()" class="avant-btn-primary px-5 py-2">บันทึกยอดขาย</button></div>`;
+      updateSalesTotals();
+    }
+    function saveSales() {
+      if (!perm.guard()) return;
+      let p = appState.projects.find(x => x.id === salesPid) || (appState.aprojects || []).find(x => x.id === salesPid); if (!p) return;
+      pushUndoState('อัปเดตยอดขาย "' + p.name + '"');
+      p.sales = JSON.parse(JSON.stringify(salesDraft));
+      saveState('ยอดขาย ' + p.name); closeSalesModal(); refreshAllViews(); showToast('บันทึกยอดขายแล้ว', 'success', true);
+    }
+
+    // ---------- ARCHIVE ----------
+    function archiveProject(id) {
+      if (!perm.guard()) return;
+      const p = appState.projects.find(x => x.id === id); if (!p) return;
+      pushUndoState('เก็บเข้าคลัง "' + p.name + '"');
+      const ts = appState.tasks.filter(t => t.projectId === id);
+      appState.projects = appState.projects.filter(x => x.id !== id);
+      appState.tasks = appState.tasks.filter(t => t.projectId !== id);
+      (appState.aprojects = appState.aprojects || []).push({ ...p, archivedAt: getOffsetDateStr(0) });
+      (appState.atasks = appState.atasks || []).push(...ts);
+      saveState('เก็บเข้าคลัง ' + p.name); refreshAllViews();
+      showToast('เก็บ "' + p.name + '" เข้าคลังแล้ว (กู้คืนได้จากหน้าคลัง)', 'success', true);
+    }
+    function restoreProject(id) {
+      if (!perm.guard()) return;
+      const p = (appState.aprojects || []).find(x => x.id === id); if (!p) return;
+      pushUndoState('กู้คืนจากคลัง "' + p.name + '"');
+      const { archivedAt, ...rest } = p;
+      appState.aprojects = appState.aprojects.filter(x => x.id !== id);
+      appState.projects.push(rest);
+      const ts = (appState.atasks || []).filter(t => t.projectId === id);
+      appState.atasks = appState.atasks.filter(t => t.projectId !== id);
+      appState.tasks.push(...ts);
+      saveState('กู้คืน ' + p.name); refreshAllViews(); showToast('กู้คืน "' + p.name + '" แล้ว', 'success', true);
+    }
+    function exportArchiveCSV() {
+      const rows = (appState.aprojects || []).filter(p => archYear === 'all' || (p.targetDate || '').startsWith(archYear)).map(p => {
+        const c = salesCalc(p), ts = (appState.atasks || []).filter(t => t.projectId === p.id);
+        return [p.code || '', p.name, GR[p.grp] ? TL[GR[p.grp][1]] + ' · ' + GR[p.grp][0] : '', p.targetDate || '', p.endDate || '', ts.length, ts.filter(t => t.status === 'done').length, c.seats, c.reg, c.fill + '%', c.rev, c.cost, c.profit, ...CH_KEYS.map(k => +c.ch[k[0]] || 0)];
+      });
+      const head = ['รหัส', 'โปรเจกต์', 'กลุ่ม', 'วันงาน', 'วันงานสิ้นสุด', 'งานทั้งหมด', 'งานเสร็จ', 'ที่นั่งเป้า', 'ผู้สมัคร', 'Fill', 'รายได้', 'ต้นทุน', 'กำไร', ...CH_KEYS.map(k => 'ช่องทาง ' + k[1])];
+      const csv = '\uFEFF' + [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `matt-archive-review-${archYear}-${getOffsetDateStr(0)}.csv`; a.click();
+      showToast('ดาวน์โหลดสรุปรีวิวปี (.CSV) แล้ว', 'success');
+    }
+    function renderArchiveView() {
+      const el = document.getElementById('archive-content'); if (!el) return;
+      const ap = appState.aprojects || [], at = appState.atasks || [];
+      const yrs = [...new Set(ap.map(p => (p.targetDate || '').slice(0, 4)).filter(Boolean))].sort();
+      const list = ap.filter(p => archYear === 'all' || (p.targetDate || '').startsWith(archYear));
+      const T = { reg: 0, seats: 0, rev: 0, cost: 0, tasks: 0, done: 0 };
+      const byG = {};
+      list.forEach(p => {
+        const c = salesCalc(p), ts = at.filter(t => t.projectId === p.id);
+        T.reg += c.reg; T.seats += c.seats; T.rev += c.rev; T.cost += c.cost; T.tasks += ts.length; T.done += ts.filter(t => t.status === 'done').length;
+        const g = byG[p.grp || '-'] = byG[p.grp || '-'] || { n: 0, reg: 0, rev: 0, cost: 0 }; g.n++; g.reg += c.reg; g.rev += c.rev; g.cost += c.cost;
+      });
+      el.innerHTML = `<div class="flat-card p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-[1.5px] border-[#1E1E1E]"><div><span class="text-[10px] font-mono uppercase tracking-widest text-[#C86D51] font-bold">ARCHIVE & YEAR REVIEW</span><h3 class="font-extrabold text-lg sm:text-xl">📦 คลังโปรเจกต์ & รีวิวปี</h3><p class="text-xs text-[#6E6A63]">โปรเจกต์ที่จบแล้วถูกเก็บแยก ไม่รบกวนหน้าใช้งาน แต่ข้อมูลงานและยอดขายอยู่ครบ</p></div>
+          <div class="flex items-center gap-2"><select onchange="archYear=this.value; renderArchiveView()" class="bg-[#F7F6F2] dark:bg-[#1E1E1C] border-[1.5px] border-[#1E1E1E] rounded-full px-3.5 py-1.5 text-xs font-semibold"><option value="all">ทุกปี</option>${yrs.map(y => `<option value="${y}" ${archYear === y ? 'selected' : ''}>${+y + 543}</option>`).join('')}</select><button onclick="exportArchiveCSV()" class="avant-btn-primary px-4 py-1.5 text-xs">⬇ สรุปรีวิว (.CSV)</button></div></div>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">${[['โปรเจกต์ในคลัง', list.length, ''], ['ผู้สมัครรวม', T.reg + (T.seats ? '/' + T.seats : ''), ''], ['รายได้รวม', '฿' + fmtB(T.rev), ''], ['ต้นทุนรวม', '฿' + fmtB(T.cost), ''], ['กำไรรวม', '฿' + fmtB(T.rev - T.cost), T.rev - T.cost < 0 ? 'text-[#C86D51]' : 'text-[#76885B]']].map(k => `<div class="p-3.5 rounded-xl bg-[#EAE7DF]/60 dark:bg-[#252422] border-[1.5px] border-[#1E1E1E]"><div class="text-[11px] text-[#6E6A63]">${k[0]}</div><div class="text-xl font-extrabold font-mono ${k[2]}">${k[1]}</div></div>`).join('')}</div>
+        <div class="text-xs text-[#6E6A63]">งานทั้งหมด ${T.tasks} • เสร็จ ${T.done}${T.tasks ? ' (' + Math.round(T.done * 100 / T.tasks) + '%)' : ''}</div>
+        ${Object.keys(byG).length ? `<div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="bg-[#EAE7DF] dark:bg-[#1E1E1C] font-mono text-[10px] uppercase"><th class="p-2">กลุ่ม</th><th class="p-2">โปรเจกต์</th><th class="p-2">ผู้สมัคร</th><th class="p-2">รายได้</th><th class="p-2">กำไร</th></tr></thead><tbody>${Object.entries(byG).map(([g, v]) => `<tr class="border-b border-[#D5D0C5]"><td class="p-2 font-bold">${GR[g] ? TL[GR[g][1]] + ' · ' + GR[g][0] : 'ไม่จัดกลุ่ม'}</td><td class="p-2">${v.n}</td><td class="p-2">${v.reg}</td><td class="p-2">฿${fmtB(v.rev)}</td><td class="p-2">฿${fmtB(v.rev - v.cost)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${list.length ? list.map(p => {
+          const c = salesCalc(p), ts = at.filter(t => t.projectId === p.id), done = ts.filter(t => t.status === 'done').length, chs = CH_KEYS.filter(k => +c.ch[k[0]]);
+          return `<div class="flat-card p-4 space-y-2.5" style="border-left:8px solid ${p.color}"><div class="flex items-start justify-between gap-2"><div><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold text-white" style="background:${p.color}">${escapeHtml(p.code || 'ARCHIVE')}</span><div class="font-extrabold text-sm mt-1">${escapeHtml(p.name)}</div><div class="text-[11px] text-[#6E6A63]">${GR[p.grp] ? TL[GR[p.grp][1]] + ' · ' + GR[p.grp][0] : 'ไม่จัดกลุ่ม'} • ⭐ ${evRange(p)} • เก็บเมื่อ ${formatThaiDateShort(p.archivedAt)}</div></div></div>
+            <div class="text-xs">งาน ${done}/${ts.length} เสร็จ${p.grp === 'sell' ? ` • สมัคร <strong>${c.reg}/${c.seats || '?'}</strong>${c.seats ? ' (' + c.fill + '%)' : ''} • รายได้ ฿${fmtB(c.rev)} • กำไร <strong>฿${fmtB(c.profit)}</strong>` : ''}</div>
+            ${chs.length ? `<div class="flex flex-wrap gap-1.5">${chs.map(k => `<span class="px-2 py-0.5 rounded bg-[#EAE7DF] dark:bg-[#333] border border-[#1E1E1E] text-[10px] font-bold">${k[1]} ${c.ch[k[0]]}</span>`).join('')}</div>` : ''}
+            <details class="text-[11px]"><summary class="cursor-pointer font-bold">ดูรายการงาน (${ts.length})</summary><div class="mt-1.5 space-y-1">${ts.map(t => `<div>${t.status === 'done' ? '✅' : '⬜'} ${escapeHtml(t.title)} <span class="text-[#6E6A63]">— ${escapeHtml(getMemberById(t.assigneeId).name)} • ${formatThaiDateShort(t.deadline)}</span></div>`).join('') || 'ไม่มีงาน'}</div></details>
+            <div class="flex gap-2 pt-2 border-t border-[#D5D0C5]"><button onclick="openSalesModal('${p.id}')" class="admin-only avant-btn-outline px-3 py-1 text-[11px]">💰 ยอดขาย</button><button onclick="restoreProject('${p.id}')" class="admin-only avant-btn-outline px-3 py-1 text-[11px]">↩ กู้คืนกลับมาใช้งาน</button></div></div>`;
+        }).join('') : '<div class="p-8 text-center text-xs text-[#6E6A63] col-span-full">ยังไม่มีโปรเจกต์ในคลัง กด "📦 เก็บเข้าคลัง" ที่การ์ดโปรเจกต์ หรือรอระบบเสนอเมื่อพ้นวันงานและงานเสร็จครบ</div>'}</div></div>`;
+    }
+
     function renderBriefGuideTab() {
       const grid = document.getElementById('brief-guide-cards-grid');
       if (!grid) return;
@@ -3897,7 +3784,7 @@
               ${dayTasks.length > 0 ? `<span class="text-[10px] font-mono px-1.5 rounded bg-[#EAE7DF] dark:bg-[#333] font-bold">${dayTasks.length}</span>` : ''}
             </div>
             <div class="space-y-1 mt-1 overflow-hidden">
-              ${badgesHtml}
+              ${evBannerHtml(dateStr)}${badgesHtml}
               ${moreHtml}
             </div>
           </div>
@@ -4577,7 +4464,8 @@
     // ==========================================
     // PROJECT MANAGEMENT & SMART DELETE MODALS
     // ==========================================
-    function openProjectModal(projId = null) {
+    function openProjectModal(projId = null) { _openProjectModal(projId); if (perm.isAdmin()) renderProjExtra(projId); }
+    function _openProjectModal(projId = null) {
       if (!perm.guard()) return;
       modalUndoPushedSession = false;
       const modal = document.getElementById('project-modal');
@@ -4615,13 +4503,14 @@
       const color = document.getElementById('form-project-color').value || '#C86D51';
 
       if (!name) return;
+      if (colorClash(id, color)) { showToast('สีนี้ถูกใช้กับโปรเจกต์ "' + colorClash(id, color) + '" แล้ว กรุณาเลือกสีอื่น', 'error'); return; }
       const idx = appState.projects.findIndex(p => p.id === id);
       if (idx > -1) {
         if (!modalUndoPushedSession) {
           pushUndoState(`แก้ไขโปรเจกต์ "${appState.projects[idx].name}"`);
           modalUndoPushedSession = true;
         }
-        appState.projects[idx] = { id, name, category, targetDate, color };
+        appState.projects[idx] = { ...appState.projects[idx], id, name, category, targetDate, color, ...readProjExtra(id) };
         saveState('แก้ไขโปรเจกต์แบบ Real-time');
         refreshAllViews();
         const hintEl = document.getElementById('project-modal-autosave-hint');
@@ -4647,14 +4536,16 @@
       if (id) {
         const idx = appState.projects.findIndex(p => p.id === id);
         if (idx > -1) {
+          if (colorClash(id, color)) { showToast('สีนี้ถูกใช้กับโปรเจกต์ "' + colorClash(id, color) + '" แล้ว', 'error'); return; }
           if (!modalUndoPushedSession) pushUndoState(`แก้ไขโปรเจกต์ "${name}"`);
-          appState.projects[idx] = { id, name, category, targetDate, color };
+          appState.projects[idx] = { ...appState.projects[idx], id, name, category, targetDate, color, ...readProjExtra(id) };
         }
       } else {
+        if (colorClash('', color)) { showToast('สีนี้ถูกใช้กับโปรเจกต์ "' + colorClash('', color) + '" แล้ว', 'error'); return; }
         pushUndoState(`สร้างโปรเจกต์ "${name}"`);
         appState.projects.push({
           id: 'proj-' + Date.now(),
-          name, category, targetDate, color
+          name, category, targetDate, color, ...readProjExtra('')
         });
       }
 
@@ -5616,7 +5507,7 @@
     const SYNC_CFG_KEY = 'MATT_FB_CFG_V2';
     const SYNC_DIRTY_KEY = 'MATT_SYNC_DIRTY';
     const EMAIL_SIGNIN_KEY = 'MATT_EMAIL_FOR_SIGNIN';
-    const SYNC_COLLS = ['members', 'projects', 'tasks'];
+    const SYNC_COLLS = ['members', 'projects', 'tasks', 'aprojects', 'atasks'];
     const ROLE_LABEL = { admin: 'ผู้ดูแล', member: 'ทีมงาน', viewer: 'ดูอย่างเดียว' };
     const sync = { cfg: null, ref: null, last: null, status: 'off', pushTimer: null, retry: null, applying: false, first: true, user: null };
 
@@ -5657,6 +5548,8 @@
           '.read': anyRole,
           members: { '.write': admin },
           projects: { '.write': admin },
+          aprojects: { '.write': admin },
+          atasks: { '.write': admin },
           tasks: { '$id': {
             '.write': admin,
             status: {
