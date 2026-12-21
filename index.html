@@ -135,6 +135,7 @@
       opacity: 0.45;
       transform: scale(0.96);
     }
+  .cb-in{width:100%;background:#F7F6F2;border:1.5px solid #1E1E1E;border-radius:.75rem;padding:.4rem .6rem}.dark .cb-in{background:#1E1E1C;color:#eee}
   </style>
 </head>
 <body class="role-admin min-h-screen flex flex-col lg:flex-row selection:bg-[#C86D51] selection:text-white editorial-grid-bg">
@@ -638,6 +639,42 @@
       <!-- TAB 4: AI PLANNER & PDF BRIEF READER       -->
       <!-- ========================================== -->
       <section id="view-ai-planner" class="hidden space-y-6">
+        <div id="cb-card" class="flat-card p-5 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3 pb-3 border-b-[1.5px] border-[#1E1E1E] dark:border-[#383632]">
+            <div class="w-11 h-11 rounded-2xl bg-[#76885B] text-white border-[1.5px] border-[#1E1E1E] flex items-center justify-center text-xl">📝</div>
+            <div><span class="text-[10px] font-mono uppercase tracking-widest text-[#76885B] font-bold">CLASS BRIEF → AI PLAN</span>
+              <h3 class="font-extrabold text-base sm:text-lg">ใบสรุปคลาส: กรอกข้อมูล แล้วให้ AI ช่วยวางแผน</h3>
+              <p class="text-xs text-[#6E6A63]">ไม่ต้องใส่คีย์ AI ในเว็บ — กดสร้างคำสั่ง คัดลอกไปคุยกับ Claude แล้วนำคำตอบ (JSON) มาวางกลับ ระบบจะแสดงตัวอย่างให้ตรวจก่อนบันทึกทุกครั้ง</p></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="sm:col-span-2"><label class="block font-bold mb-1">ชื่อคลาส <span class="text-[#C86D51]">*</span></label><input id="cb-name" type="text" placeholder="เช่น Brewing PlayGround Craft Beer Brewing 20 L" class="cb-in" /></div>
+            <div><label class="block font-bold mb-1">ประเภท</label><select id="cb-type" class="cb-in"><option value="know">Knowledge (คลาสเบียร์/บาร์)</option><option value="work">Workshop (Event/Craft lover)</option><option value="sell">ขายคลาส & Workshop</option><option value="read">อ่านเล่น/ความรู้</option></select></div>
+            <div><label class="block font-bold mb-1">เป้าหมายหลัก</label><select id="cb-goal" class="cb-in"><option>ขายที่นั่งให้เต็ม</option><option>สร้างแบรนด์/การรับรู้</option><option>หาผู้ติดตามใหม่</option><option>ได้สปอนเซอร์/พาร์ทเนอร์</option><option>จัดฟรี/กิจกรรมชุมชน</option></select></div>
+            <div class="sm:col-span-2"><label class="block font-bold mb-1">วันจัด (บรรทัดละ 1 รอบ — พิมพ์แบบ sat 27 Mar 2027, 17/04/2027 หรือ 12-13 Jun 2027 ได้)</label><textarea id="cb-dates" rows="3" class="cb-in font-mono" placeholder="sat 13 Feb 2027&#10;27 Mar 2027"></textarea>
+              <div id="cb-dates-chk" class="text-[11px] mt-1 text-[#6E6A63]"></div><button type="button" onclick="cbCheckDates()" class="mt-1 px-3 py-1 rounded-full border border-[#1E1E1E] text-[11px] font-bold">ตรวจวัน</button></div>
+            <div><label class="block font-bold mb-1">จำนวนที่นั่ง/รอบ</label><input id="cb-seats" type="number" min="0" class="cb-in" placeholder="เช่น 8" /></div>
+            <div><label class="block font-bold mb-1">งบประมาณ/ต้นทุนโดยประมาณ (บาท)</label><input id="cb-budget" type="number" min="0" class="cb-in" /></div>
+            <div class="sm:col-span-2"><label class="block font-bold mb-1">แพ็กเกจและราคา (บรรทัดละ 1 แพ็กเกจ เช่น <span class="font-mono">Early Bird = 2900</span>)</label><textarea id="cb-pkgs" rows="2" class="cb-in font-mono" placeholder="Early Bird = 2900&#10;ปกติ = 3500"></textarea></div>
+            <div><label class="block font-bold mb-1">กลุ่มเป้าหมาย</label><input id="cb-aud" type="text" class="cb-in" placeholder="เช่น มือใหม่ อยากต้มเบียร์เอง / คนทำงาน / องค์กร" /></div>
+            <div><label class="block font-bold mb-1">สถานที่</label><input id="cb-place" type="text" class="cb-in" placeholder="เช่น โรงต้ม / ร้าน / ออนไลน์" /></div>
+            <div><label class="block font-bold mb-1">วิทยากร / ผู้ดูแลคลาส</label><input id="cb-host" type="text" class="cb-in" placeholder="เช่น โอ๊ค" /></div>
+            <div><label class="block font-bold mb-1">ต้องขออนุมัติผู้ใหญ่/งบไหม</label><select id="cb-appr" class="cb-in"><option value="ต้องขออนุมัติ">ต้องขออนุมัติ</option><option value="ไม่ต้องขออนุมัติ">ไม่ต้อง</option></select></div>
+            <div class="sm:col-span-2"><label class="block font-bold mb-1">รายละเอียดเฉพาะของคลาสนี้ / ข้อจำกัด / สิ่งที่อยากให้ AI คำนึงถึง</label><textarea id="cb-notes" rows="3" class="cb-in" placeholder="เช่น ต้องสั่งวัตถุดิบนำเข้าล่วงหน้า 3 สัปดาห์, มีสปอนเซอร์ถ้วยแก้ว, ถ่ายคลิปทุกรอบ"></textarea></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-[#EAE7DF]/70 dark:bg-[#252422] border border-[#1E1E1E]/30 text-xs">
+            <b>แม่แบบ:</b><select id="cb-tpl" class="cb-in" style="width:auto;min-width:11rem"></select>
+            <button type="button" onclick="cbLoadTpl()" class="px-3 py-1 rounded-full border border-[#1E1E1E] font-bold">โหลด</button>
+            <button type="button" onclick="cbSaveTpl()" class="px-3 py-1 rounded-full border border-[#1E1E1E] font-bold">บันทึกแบบฟอร์ม/แผนนี้เป็นแม่แบบ</button>
+            <button type="button" onclick="cbDelTpl()" class="px-3 py-1 rounded-full border border-[#1E1E1E] text-[#C86D51] font-bold">ลบแม่แบบ</button>
+            <span class="text-[10px] text-[#6E6A63]">แม่แบบเก็บในเครื่องนี้ (ไม่ซิงก์ข้ามเครื่อง)</span></div>
+          <div class="space-y-1.5"><div class="text-xs font-extrabold">① สร้างคำสั่งให้ AI</div>
+            <div class="flex flex-wrap gap-2"><button type="button" onclick="cbBuildPrompt(true)" class="admin-only avant-btn-primary px-4 py-2 text-xs">สร้างคำสั่ง & คัดลอก</button><button type="button" onclick="cbBuildPrompt(false)" class="px-3 py-2 rounded-full border border-[#1E1E1E] text-xs font-bold">แสดงคำสั่ง</button></div>
+            <textarea id="cb-prompt" rows="5" readonly class="cb-in font-mono text-[10px] hidden"></textarea></div>
+          <div class="space-y-1.5"><div class="text-xs font-extrabold">② วางคำตอบของ AI (JSON) ที่นี่</div>
+            <textarea id="cb-reply" rows="5" class="cb-in font-mono text-[11px]" placeholder='วางทั้งข้อความที่ AI ตอบมาได้เลย (มี ```json ครอบก็ได้)'></textarea>
+            <button type="button" onclick="cbReadReply()" class="admin-only px-4 py-2 rounded-full bg-[#76885B] text-white border-[1.5px] border-[#1E1E1E] text-xs font-bold">③ อ่านคำตอบ → แสดงตัวอย่างแผนให้ตรวจ</button>
+            <div id="cb-msg" class="text-[11px]"></div><div id="cb-ai-notes" class="hidden text-[11px] p-2.5 rounded-lg border border-[#D5D0C5] bg-white dark:bg-[#252422] space-y-1"></div></div>
+        </div>
         <div class="flat-card p-6 sm:p-8 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-[1.5px] border-[#1E1E1E] dark:border-[#383632]">
             <div class="flex items-center gap-3.5">
@@ -1029,7 +1066,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1">วันเป้าหมายหลัก (Target Date)</label>
-            <input id="form-project-target" type="date" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-mono" />
+            <input id="form-project-target" type="date" onchange="renderSessEditor()" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-mono" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">โทนสีประจำโปรเจกต์</label>
@@ -1471,7 +1508,7 @@
     const TL = { prod:'Production', content:'Content' };
     const PAL = ['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#46a5a5','#f032e6','#a3b800','#008080','#9a6324','#800000','#808000','#000075','#e8a0bf','#2f9e44','#ff6f61','#6b5b95','#00a6d6','#b8860b','#5c7a29','#c2185b','#37474f','#ff9800','#7b1fa2','#0097a7','#8d6e63','#d32f2f','#1976d2','#689f38','#fbc02d','#01796f','#d2691e','#4b0082','#00ced1','#dc143c','#556b2f','#ff1493','#1e90ff','#ffd700','#8b008b','#2e8b57','#cd853f'];
     const CH_KEYS = [['ig','IG'],['fb','Facebook'],['line','LINE'],['ref','แนะนำ'],['other','อื่นๆ']];
-    let showEvBanner = true, pjSess = [];
+    let showEvBanner = true, pjSess = [], pjCal = null, pjPrev = [], pjPrevErr = [], pjPasteTxt = '';
     let yearViewYear = new Date().getFullYear(), yearGrp = '', archYear = 'all';
     let lastSavedTimeStr = '';
     let realtimeSaveTimer = null;
@@ -2725,28 +2762,146 @@
       if (s && e && e < s) return 'วันงานสิ้นสุดต้องไม่ก่อนวันเริ่ม';
       return pjSess.some(x => x && x.d && x.e && x.e < x.d) ? 'มีรอบที่วันสิ้นสุดก่อนวันเริ่ม' : '';
     }
+    const WD_S = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'], WD_F = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    const EN_WD = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+    const EN_MO = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+    function dstr(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+    function wdIdx(s) { return new Date(s + 'T00:00:00').getDay(); }
+    function wdOf(s) { return s ? WD_S[wdIdx(s)] : ''; }
+    function mainDate() { return document.getElementById('form-project-target')?.value || ''; }
+    function allDates() {
+      const t = mainDate(), e = document.getElementById('pj-end')?.value, a = [];
+      if (t) a.push({ d: t, e: e && e >= t ? e : '' });
+      pjSess.forEach(x => { if (x && x.d) a.push({ d: x.d, e: x.e && x.e >= x.d ? x.e : '' }); });
+      return a;
+    }
+    function addDates(items) {
+      const m = mainDate(); let n = 0;
+      items.forEach(x => {
+        if (!x.d) return;
+        if (!m && !n && !pjSess.length) { document.getElementById('form-project-target').value = x.d; if (x.e) document.getElementById('pj-end').value = x.e; n++; return; }
+        if (x.d === mainDate() || pjSess.some(y => y.d === x.d)) return;
+        pjSess.push({ d: x.d, e: x.e || '', n: x.n || '' }); n++;
+      });
+      pjSess.sort((a, b) => (a.d || 'z').localeCompare(b.d || 'z'));
+      renderSessEditor(); handleProjectModalRealtimeEdit(); return n;
+    }
+    function toggleDay(d) {
+      if (d === mainDate()) { showToast('นี่คือวันเป้าหมายหลัก — เปลี่ยนได้ที่ช่อง "วันเป้าหมายหลัก" ด้านบน', 'error'); return; }
+      const i = pjSess.findIndex(x => x.d === d);
+      if (i >= 0) pjSess.splice(i, 1); else { pjSess.push({ d, e: '', n: '' }); pjSess.sort((a, b) => (a.d || 'z').localeCompare(b.d || 'z')); }
+      renderSessEditor(); handleProjectModalRealtimeEdit();
+    }
+    function pjCalNav(n) { if (!pjCal) return; const dt = new Date(pjCal.y, pjCal.m + n, 1); pjCal = { y: dt.getFullYear(), m: dt.getMonth() }; renderSessEditor(); }
+    function pjSessEdit(i, k, v) { pjSess[i][k] = v; if (k === 'd') pjSess.sort((a, b) => (a.d || 'z').localeCompare(b.d || 'z')); renderSessEditor(); handleProjectModalRealtimeEdit(); }
+
+    function parseDateLines(text, defYear) {
+      const out = [], ny = y => { y = +y; if (y > 2400) y -= 543; if (y < 100) y += 2000; return y; };
+      text.split(/\n|;/).forEach(raw => {
+        let l = raw.trim().toLowerCase(); if (!l) return;
+        let stated = null; const wm = l.match(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?/); if (wm) stated = EN_WD[wm[1]];
+        l = l.replace(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?/g, ' ').replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+        let y, mo, d1, d2 = null, m;
+        if ((m = l.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) { y = +m[1]; mo = +m[2]; d1 = +m[3]; }
+        else if ((m = l.match(/(\d{1,2})\s*[-–]\s*(\d{1,2})\s*([a-z]{3,9})\.?\s*(\d{2,4})?/)) && EN_MO[m[3].slice(0, 3)]) { d1 = +m[1]; d2 = +m[2]; mo = EN_MO[m[3].slice(0, 3)]; y = m[4] ? ny(m[4]) : defYear; }
+        else if ((m = l.match(/(\d{1,2})\s*([a-z]{3,9})\.?\s*(\d{2,4})?/)) && EN_MO[m[2].slice(0, 3)]) { d1 = +m[1]; mo = EN_MO[m[2].slice(0, 3)]; y = m[3] ? ny(m[3]) : defYear; }
+        else if ((m = l.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/))) { d1 = +m[1]; mo = +m[2]; y = ny(m[3]); }
+        else { out.push({ err: raw.trim() }); return; }
+        const dt = new Date(y, mo - 1, d1);
+        if (dt.getMonth() !== mo - 1 || dt.getDate() !== d1) { out.push({ err: raw.trim() }); return; }
+        const d = dstr(dt); let e = '';
+        if (d2) { const de = new Date(y, mo - 1, d2); if (de.getMonth() === mo - 1 && d2 >= d1) e = dstr(de); }
+        const it = { d, e };
+        if (stated !== null && dt.getDay() !== stated) {
+          it.warn = 'พิมพ์ว่าวัน' + WD_F[stated] + ' แต่เป็นวัน' + WD_F[dt.getDay()];
+          const f = new Date(dt); f.setDate(f.getDate() + ((stated - dt.getDay() + 7) % 7));
+          const b = new Date(dt); b.setDate(b.getDate() - ((dt.getDay() - stated + 7) % 7));
+          it.fwd = dstr(f); it.back = dstr(b);
+        }
+        out.push(it);
+      });
+      return out;
+    }
+    function previewPaste() {
+      pjPasteTxt = document.getElementById('pj-paste').value;
+      const def = new Date((mainDate() || getOffsetDateStr(0)) + 'T00:00:00').getFullYear();
+      const r = parseDateLines(pjPasteTxt, def);
+      pjPrev = r.filter(x => x.d); pjPrevErr = r.filter(x => x.err).map(x => x.err);
+      if (!r.length) showToast('ยังไม่ได้พิมพ์/วางวันที่', 'error');
+      renderSessEditor();
+    }
+    function fixPrev(i, dir) {
+      const x = pjPrev[i], to = dir === 'f' ? x.fwd : x.back; if (!to) return;
+      const shift = Math.round((new Date(to + 'T00:00:00') - new Date(x.d + 'T00:00:00')) / 864e5);
+      x.d = to; if (x.e) x.e = addDaysToDateStr(x.e, shift); delete x.warn; delete x.fwd; delete x.back; renderSessEditor();
+    }
+    function cancelPaste() { pjPrev = []; pjPrevErr = []; renderSessEditor(); }
+    function confirmPaste() {
+      const items = pjPrev.map(x => ({ d: x.d, e: x.e, n: '' })); pjPrev = []; pjPrevErr = []; pjPasteTxt = '';
+      const n = addDates(items); showToast('เพิ่มวันที่ใหม่ ' + n + ' วัน (ซ้ำกับของเดิมไม่นับ)', 'success');
+    }
+    function genWeekdaySess() {
+      const st = document.getElementById('wg-start').value || mainDate() || getOffsetDateStr(0);
+      const wk = Math.max(1, +document.getElementById('wg-weeks').value || 1), cnt = Math.min(52, Math.max(1, +document.getElementById('wg-count').value || 1));
+      let dows = [...document.querySelectorAll('#pj-sess-box .wg-dow:checked')].map(x => +x.value);
+      const pair = document.getElementById('wg-pair').checked && dows.includes(6);
+      if (pair) dows = dows.filter(x => x !== 0);
+      if (!dows.length) { showToast('เลือกวันในสัปดาห์อย่างน้อย 1 วัน', 'error'); return; }
+      dows.sort((a, b) => a - b);
+      const s0 = new Date(st + 'T00:00:00'), w0 = new Date(s0); w0.setDate(w0.getDate() - w0.getDay());
+      const items = [];
+      for (let w = 0; items.length < cnt && w < 400; w += wk) dows.forEach(dw => {
+        if (items.length >= cnt) return;
+        const dt = new Date(w0); dt.setDate(dt.getDate() + 7 * w + dw); if (dt < s0) return;
+        const d = dstr(dt); items.push({ d, e: pair && dw === 6 ? addDaysToDateStr(d, 1) : '', n: '' });
+      });
+      const n = addDates(items); showToast('เพิ่มวันที่ ' + n + ' วัน', 'success');
+    }
+    function genPjSess() {
+      const base = mainDate() || getOffsetDateStr(0);
+      const st = document.getElementById('rt-start').value || addDaysToDateStr(base, 7);
+      const ev = Math.min(90, Math.max(1, +document.getElementById('rt-every').value || 7)), n = Math.min(26, Math.max(1, +document.getElementById('rt-count').value || 1));
+      const items = []; for (let i = 0; i < n; i++) items.push({ d: addDaysToDateStr(st, ev * i), e: '', n: '' });
+      addDates(items);
+    }
     function renderSessEditor() {
       const box = document.getElementById('proj-extra-fields'); if (!box) return;
       let w = document.getElementById('pj-sess-box');
-      if (!w) { w = document.createElement('div'); w.id = 'pj-sess-box'; w.className = 'space-y-2 pt-3 border-t border-[#D5D0C5]'; box.appendChild(w); }
+      if (!w) { w = document.createElement('div'); w.id = 'pj-sess-box'; w.className = 'space-y-3 pt-3 border-t border-[#D5D0C5]'; box.appendChild(w); }
       const inp = 'border border-[#1E1E1E] rounded-lg px-1.5 py-1 text-[11px] bg-white dark:bg-[#252422]';
-      w.innerHTML = `<div class="flex items-center justify-between"><label class="text-xs font-bold">วันงานเพิ่มเติม / รอบคลาสซ้ำ (${pjSess.length})</label><span class="flex gap-3"><button type="button" onclick="clearPjSess()" class="text-[11px] underline text-[#6E6A63]">ล้างทั้งหมด</button><button type="button" onclick="addPjSess()" class="text-[11px] underline font-bold text-[#C86D51]">+ เพิ่มวัน/รอบ</button></span></div>
-        <div class="text-[10px] text-[#6E6A63]">วันแรก = "วันเป้าหมายหลัก" ด้านบน • เพิ่มวันที่ไม่ต่อเนื่องได้ เช่น เรียนทุกเสาร์ • ใส่ "ถึงวันที่" เมื่อรอบนั้นจัดหลายวันติดกัน</div>
-        <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${pjSess.map((x, i) => `<div class="grid grid-cols-12 gap-1.5 items-center"><input type="date" value="${x.d || ''}" oninput="pjSess[${i}].d=this.value" class="col-span-4 font-mono ${inp}" /><input type="date" value="${x.e || ''}" title="ถึงวันที่ (ถ้ามี)" oninput="pjSess[${i}].e=this.value" class="col-span-4 font-mono ${inp}" /><input value="${escapeHtml(x.n || '')}" placeholder="ชื่อรอบ" oninput="pjSess[${i}].n=this.value" class="col-span-3 ${inp}" /><button type="button" onclick="delPjSess(${i})" class="col-span-1 text-[#C86D51] font-bold">✕</button></div>`).join('')}</div>
-        <div class="p-2.5 rounded-lg bg-[#EAE7DF]/70 dark:bg-[#252422] border border-[#1E1E1E]/30 text-[11px] space-y-1.5"><div class="font-bold">🔁 สร้างรอบซ้ำอัตโนมัติ (Routine Class)</div><div class="flex flex-wrap items-center gap-1.5">เริ่มวันที่ <input id="rt-start" type="date" class="font-mono ${inp}" /> ทุก <input id="rt-every" type="number" min="1" max="90" value="7" class="w-14 ${inp}" /> วัน × <input id="rt-count" type="number" min="1" max="26" value="4" class="w-14 ${inp}" /> รอบ <button type="button" onclick="genPjSess()" class="px-2.5 py-1 rounded-full bg-[#1E1E1E] text-white font-bold">สร้าง</button></div></div>`;
+      const list = allDates();
+      if (!pjCal) { const dt = new Date((mainDate() || getOffsetDateStr(0)) + 'T00:00:00'); pjCal = { y: dt.getFullYear(), m: dt.getMonth() }; }
+      const first = new Date(pjCal.y, pjCal.m, 1).getDay(), dn = new Date(pjCal.y, pjCal.m + 1, 0).getDate();
+      const MN = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+      let cells = ''; for (let i = 0; i < first; i++) cells += '<div></div>';
+      for (let d = 1; d <= dn; d++) {
+        const ds = pjCal.y + '-' + String(pjCal.m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'), dow = (first + d - 1) % 7;
+        const sel = list.some(x => ds >= x.d && ds <= (x.e || x.d));
+        cells += `<button type="button" onclick="toggleDay('${ds}')" class="h-7 rounded text-[11px] font-mono ${sel ? 'bg-[#1E1E1E] text-white font-bold' : (dow === 0 || dow === 6 ? 'bg-[#C86D51]/15 text-[#C86D51] font-bold hover:bg-[#C86D51]/30' : 'bg-white dark:bg-[#252422] border border-[#D5D0C5] hover:bg-[#EAE7DF]')}">${d}</button>`;
+      }
+      const prev = (pjPrev.length || pjPrevErr.length) ? `<div class="p-2.5 rounded-lg border-[1.5px] border-[#76885B] bg-[#76885B]/10 text-[11px] space-y-1.5"><div class="font-bold">ตรวจวันที่ที่วาง (${pjPrev.length} วัน) — ตรวจก่อนกดเพิ่ม</div>${pjPrev.map((x, i) => `<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono font-bold">${formatThaiDateShort(x.d)}${x.e ? ' – ' + formatThaiDateShort(x.e) : ''}</span><span class="${wdIdx(x.d) === 0 || wdIdx(x.d) === 6 ? 'text-[#C86D51] font-bold' : ''}">${wdOf(x.d)}</span>${x.warn ? `<span class="text-[#C86D51]">⚠ ${escapeHtml(x.warn)}</span><button type="button" onclick="fixPrev(${i},'f')" class="px-2 py-0.5 rounded-full border border-[#1E1E1E] font-bold">→ ${formatThaiDateShort(x.fwd)} (${wdOf(x.fwd)})</button><button type="button" onclick="fixPrev(${i},'b')" class="px-2 py-0.5 rounded-full border border-[#1E1E1E] font-bold">← ${formatThaiDateShort(x.back)} (${wdOf(x.back)})</button>` : ''}</div>`).join('')}${pjPrevErr.length ? `<div class="text-[#C86D51]">อ่านไม่ได้ ${pjPrevErr.length} บรรทัด: ${pjPrevErr.map(escapeHtml).join(' | ')}</div>` : ''}<div class="flex gap-2 pt-1"><button type="button" ${pjPrev.length ? '' : 'disabled'} onclick="confirmPaste()" class="px-3 py-1 rounded-full bg-[#1E1E1E] text-white font-bold disabled:opacity-40">✔ เพิ่มทั้งหมด</button><button type="button" onclick="cancelPaste()" class="px-3 py-1 rounded-full border border-[#1E1E1E] font-bold">ยกเลิก</button></div></div>` : '';
+      w.innerHTML = `
+        <div class="flex items-center justify-between"><label class="text-xs font-extrabold">📅 รอบเรียน / วันจัดงานทั้งหมด (${list.length} วัน)</label><span class="flex gap-3"><button type="button" onclick="clearPjSess()" class="text-[11px] underline text-[#6E6A63]">ล้างรอบเพิ่มเติม</button><button type="button" onclick="addPjSess()" class="text-[11px] underline font-bold text-[#C86D51]">+ เพิ่มช่องวัน</button></span></div>
+        <div class="text-[10px] text-[#6E6A63]">โปรเจกต์ไหนก็ใส่หลายรอบได้ — จะเป็นคลาสรูทีนเมื่อไรก็ได้ • วันแรก = "วันเป้าหมายหลัก" ด้านบน • เสาร์-อาทิตย์แสดงสีส้ม</div>
+        <div class="p-2.5 rounded-lg bg-[#EAE7DF]/70 dark:bg-[#252422] border border-[#1E1E1E]/30 space-y-1.5"><div class="text-[11px] font-bold">① คลิกเลือกวันจากปฏิทิน (คลิกซ้ำเพื่อเอาออก)</div>
+          <div class="flex items-center justify-between"><button type="button" onclick="pjCalNav(-1)" class="w-7 h-7 rounded-full border border-[#1E1E1E]">◀</button><b class="text-xs">${MN[pjCal.m]} ${pjCal.y + 543}</b><button type="button" onclick="pjCalNav(1)" class="w-7 h-7 rounded-full border border-[#1E1E1E]">▶</button></div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-[#6E6A63]">${WD_S.map((x, i) => `<div class="${i === 0 || i === 6 ? 'text-[#C86D51] font-bold' : ''}">${x}</div>`).join('')}${cells}</div></div>
+        <div class="p-2.5 rounded-lg bg-[#EAE7DF]/70 dark:bg-[#252422] border border-[#1E1E1E]/30 space-y-1.5"><div class="text-[11px] font-bold">② วางรายการวันที่ (บรรทัดละ 1 วัน)</div>
+          <textarea id="pj-paste" rows="4" oninput="pjPasteTxt=this.value" placeholder="เช่น&#10;sat 13 Feb 2027&#10;27 Mar 2027&#10;17/04/2027&#10;2027-05-22&#10;12-13 Jun 2027 (หลายวันติดกัน)" class="w-full font-mono ${inp}">${escapeHtml(pjPasteTxt)}</textarea>
+          <button type="button" onclick="previewPaste()" class="px-3 py-1 rounded-full bg-[#1E1E1E] text-white text-[11px] font-bold">อ่านวันที่ & ตรวจวัน</button>${prev}</div>
+        <div class="p-2.5 rounded-lg bg-[#EAE7DF]/70 dark:bg-[#252422] border border-[#1E1E1E]/30 space-y-1.5"><div class="text-[11px] font-bold">③ สร้างตามวันในสัปดาห์</div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px]">${[[6, 'ส.'], [0, 'อา.'], [1, 'จ.'], [2, 'อ.'], [3, 'พ.'], [4, 'พฤ.'], [5, 'ศ.']].map(x => `<label class="inline-flex items-center gap-1"><input type="checkbox" class="wg-dow" value="${x[0]}" ${x[0] === 6 ? 'checked' : ''} />${x[1]}</label>`).join('')}</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">เริ่มตั้งแต่ <input id="wg-start" type="date" class="font-mono ${inp}" /> ทุก <input id="wg-weeks" type="number" min="1" max="12" value="1" class="w-12 ${inp}" /> สัปดาห์ × <input id="wg-count" type="number" min="1" max="52" value="4" class="w-12 ${inp}" /> รอบ</div>
+          <label class="inline-flex items-center gap-1 text-[11px]"><input id="wg-pair" type="checkbox" /> เสาร์+อาทิตย์ เป็นรอบเดียวกัน (ต้องติ๊ก ส.)</label> <button type="button" onclick="genWeekdaySess()" class="ml-2 px-3 py-1 rounded-full bg-[#1E1E1E] text-white text-[11px] font-bold">สร้าง</button></div>
+        <div class="space-y-1.5"><div class="text-[11px] font-bold">รายการรอบเพิ่มเติม (แก้ทีละรอบได้)</div>
+          <div class="text-[11px] p-1.5 rounded bg-white dark:bg-[#252422] border border-[#D5D0C5]">รอบแรก (วันเป้าหมายหลัก): <b>${list[0] ? formatThaiDateShort(list[0].d) + (list[0].e ? ' – ' + formatThaiDateShort(list[0].e) : '') + ' (' + wdOf(list[0].d) + ')' : '-'}</b></div>
+          <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">${pjSess.map((x, i) => `<div class="grid grid-cols-12 gap-1.5 items-center"><input type="date" value="${x.d || ''}" onchange="pjSessEdit(${i},'d',this.value)" class="col-span-4 font-mono ${inp}" /><input type="date" value="${x.e || ''}" title="ถึงวันที่ (ถ้าจัดหลายวันติด)" onchange="pjSessEdit(${i},'e',this.value)" class="col-span-3 font-mono ${inp}" /><span class="col-span-1 text-[11px] text-center ${x.d && (wdIdx(x.d) === 0 || wdIdx(x.d) === 6) ? 'text-[#C86D51] font-bold' : ''}">${wdOf(x.d)}</span><input value="${escapeHtml(x.n || '')}" placeholder="ชื่อรอบ" oninput="pjSess[${i}].n=this.value" class="col-span-3 ${inp}" /><button type="button" onclick="delPjSess(${i})" class="col-span-1 text-[#C86D51] font-bold">✕</button></div>`).join('') || '<div class="text-[11px] text-[#6E6A63]">ยังไม่มีรอบเพิ่มเติม</div>'}</div></div>
+        <details class="text-[11px]"><summary class="cursor-pointer font-bold">④ แบบทุก N วัน (เฉพาะคลาสที่เว้นระยะสม่ำเสมอ)</summary><div class="flex flex-wrap items-center gap-1.5 pt-1.5">เริ่ม <input id="rt-start" type="date" class="font-mono ${inp}" /> ทุก <input id="rt-every" type="number" min="1" max="90" value="7" class="w-14 ${inp}" /> วัน × <input id="rt-count" type="number" min="1" max="26" value="4" class="w-14 ${inp}" /> รอบ <button type="button" onclick="genPjSess()" class="px-2.5 py-1 rounded-full bg-[#1E1E1E] text-white font-bold">สร้าง</button></div></details>`;
     }
     function clearPjSess() { if (pjSess.length && confirm('ล้างวันงานเพิ่มเติมทั้งหมด ' + pjSess.length + ' รอบ?')) { pjSess = []; renderSessEditor(); handleProjectModalRealtimeEdit(); } }
     function addPjSess() { pjSess.push({ d: '', e: '', n: '' }); renderSessEditor(); }
     function delPjSess(i) { pjSess.splice(i, 1); renderSessEditor(); handleProjectModalRealtimeEdit(); }
-    function genPjSess() {
-      const base = document.getElementById('form-project-target').value || getOffsetDateStr(0);
-      const st = document.getElementById('rt-start').value || addDaysToDateStr(base, 7);
-      const ev = Math.min(90, Math.max(1, +document.getElementById('rt-every').value || 7)), n = Math.min(26, Math.max(1, +document.getElementById('rt-count').value || 1));
-      for (let i = 0; i < n; i++) pjSess.push({ d: addDaysToDateStr(st, ev * i), e: '', n: '' });
-      renderSessEditor(); handleProjectModalRealtimeEdit();
-    }
-
-    function renderProjExtra(projId) { const _p = projId ? appState.projects.find(x => x.id === projId) : null; pjSess = JSON.parse(JSON.stringify((_p && _p.sessions) || [])); _renderProjExtra(projId); renderSessEditor(); }
+    function renderProjExtra(projId) { const _p = projId ? appState.projects.find(x => x.id === projId) : null; pjSess = JSON.parse(JSON.stringify((_p && _p.sessions) || [])); pjCal = null; pjPrev = []; pjPrevErr = []; pjPasteTxt = ''; _renderProjExtra(projId); renderSessEditor(); }
     function _renderProjExtra(projId) {
       const colorEl = document.getElementById('form-project-color');
       const wrap = colorEl.closest('.grid').parentElement;
@@ -2761,7 +2916,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div class="col-span-2"><label class="block text-xs font-bold mb-1">ทีม / กลุ่มโปรเจกต์ <span class="font-mono text-[#C86D51]" id="pj-code">${codeFor(projId || '', g) || '-'}</span></label>
             <select id="pj-grp" onchange="onPjGrpChange()" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-semibold"><option value="">— ยังไม่จัดกลุ่ม —</option>${Object.entries(GR).map(([k, v]) => `<option value="${k}" ${g === k ? 'selected' : ''}>${TL[v[1]]} · ${v[0]}</option>`).join('')}</select></div>
-          <div><label class="block text-xs font-bold mb-1">วันงานสิ้นสุด (ถ้าหลายวัน)</label><input id="pj-end" type="date" value="${p && p.endDate ? p.endDate : ''}" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-mono" /><div class="text-[10px] text-[#6E6A63] mt-0.5">วันเริ่ม = ช่อง "วันเป้าหมายหลัก" ด้านบน</div></div>
+          <div><label class="block text-xs font-bold mb-1">วันงานสิ้นสุด (ถ้าหลายวัน)</label><input id="pj-end" type="date" onchange="renderSessEditor()" value="${p && p.endDate ? p.endDate : ''}" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2 font-mono" /><div class="text-[10px] text-[#6E6A63] mt-0.5">วันเริ่ม = ช่อง "วันเป้าหมายหลัก" ด้านบน</div></div>
           <div id="pj-link-wrap" style="display:${g === 'sell' ? 'block' : 'none'}"><label class="block text-xs font-bold mb-1">ผูกกับงาน Production</label>
             <select id="pj-link" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2"><option value="">— ยังไม่ผูก —</option>${prods.map(x => `<option value="${x.id}" ${p && p.link === x.id ? 'selected' : ''}>${escapeHtml(x.code || '')} ${escapeHtml(x.name)}</option>`).join('')}</select></div>
         </div>
@@ -4106,6 +4261,7 @@
 
     // ==========================================
     // PDF BRIEF READER & AI TIMELINE PLANNER
+    // (Class Brief block is below)
     // ==========================================
     async function handlePDFFileUpload(event) {
       const file = event.target.files?.[0];
@@ -4185,7 +4341,152 @@
       }
     }
 
+    // ==========================================
+    // CLASS BRIEF -> AI PLAN (copy / paste, no API key in page)
+    // ==========================================
+    let aiBriefMeta = null;
+    const CB_TPL_KEY = 'MATT_CMD_CLASS_BRIEF_TPL_V1';
+    const CB_FIELDS = ['cb-name', 'cb-type', 'cb-goal', 'cb-dates', 'cb-seats', 'cb-budget', 'cb-pkgs', 'cb-aud', 'cb-place', 'cb-host', 'cb-appr', 'cb-notes'];
+    function cbVal(id) { return (document.getElementById(id)?.value || '').trim(); }
+    function cbMsg(t, bad) { const m = document.getElementById('cb-msg'); if (m) { m.textContent = t; m.className = 'text-[11px] ' + (bad ? 'text-[#C86D51] font-bold' : 'text-[#76885B] font-bold'); } }
+    function cbRounds() {
+      const r = parseDateLines(cbVal('cb-dates'), new Date().getFullYear() + (new Date().getMonth() > 8 ? 1 : 0));
+      const ok = r.filter(x => x.d), seen = new Set(), out = [];
+      ok.sort((a, b) => a.d.localeCompare(b.d)).forEach(x => { if (!seen.has(x.d)) { seen.add(x.d); out.push(x); } });
+      return { rounds: out, err: r.filter(x => x.err).map(x => x.err), warn: out.filter(x => x.warn) };
+    }
+    function cbCheckDates() {
+      const r = cbRounds(), box = document.getElementById('cb-dates-chk'); if (!box) return r;
+      box.innerHTML = r.rounds.map(x => `<span class="inline-block mr-2 ${x.warn ? 'text-[#C86D51] font-bold' : ''}">${formatThaiDateShort(x.d)}${x.e ? '–' + formatThaiDateShort(x.e) : ''} (${wdOf(x.d)})${x.warn ? ' ⚠ ' + escapeHtml(x.warn) : ''}</span>`).join('') + (r.err.length ? `<div class="text-[#C86D51] font-bold">อ่านไม่ได้: ${r.err.map(escapeHtml).join(' | ')}</div>` : '') + (!r.rounds.length ? 'ยังไม่มีวันที่' : '');
+      return r;
+    }
+    function cbPkgs() {
+      return cbVal('cb-pkgs').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)[=:：]\s*([\d,\.]+)\s*$/); return m ? { name: m[1].trim() || 'ปกติ', price: +m[2].replace(/,/g, '') || 0, qty: 0 } : { name: l, price: 0, qty: 0 }; });
+    }
+    function cbBuildPrompt(copy) {
+      if (!cbVal('cb-name')) { showToast('กรอกชื่อคลาสก่อน', 'error'); return; }
+      const r = cbCheckDates();
+      if (!r.rounds.length) { showToast('ใส่วันจัดอย่างน้อย 1 วัน', 'error'); return; }
+      if (r.warn.length && !confirm('มีวันที่ที่วันในสัปดาห์ไม่ตรงกับที่พิมพ์ ' + r.warn.length + ' วัน ใช้ต่อไปเลยหรือไม่?')) return;
+      const tn = { know: 'Knowledge (คลาสเบียร์/บาร์)', work: 'Workshop (Event/Craft lover)', sell: 'ขายคลาส & Workshop (งานฝั่ง Content)', read: 'อ่านเล่น/ความรู้ (เพิ่มผู้ติดตาม)' }[cbVal('cb-type')];
+      const team = appState.members.map(m => `- id "${m.id}": ${m.name} — ${m.role}`).join('\n');
+      const pk = cbPkgs().map(p => `${p.name} ${p.price} บาท`).join(', ') || 'ยังไม่กำหนด';
+      const prompt = `คุณเป็นผู้ช่วยวางแผนงานให้ทีมโรงเรียนสอนต้มเบียร์ ช่วยวางแผนงานย้อนกลับ (backward timeline) ของคลาสต่อไปนี้
+(วันนี้คือ ${getOffsetDateStr(0)})
+
+[ข้อมูลคลาส]
+- ชื่อ: ${cbVal('cb-name')}
+- ประเภท: ${tn}
+- เป้าหมายหลัก: ${cbVal('cb-goal')}
+- วันจัด (${r.rounds.length} รอบ): ${r.rounds.map(x => x.d + (x.e ? ' ถึง ' + x.e : '') + ' (' + WD_F[wdIdx(x.d)] + ')').join(', ')}
+- ที่นั่ง/รอบ: ${cbVal('cb-seats') || 'ยังไม่กำหนด'}
+- แพ็กเกจ/ราคา: ${pk}
+- ต้นทุนโดยประมาณ: ${cbVal('cb-budget') || 'ยังไม่กำหนด'}
+- กลุ่มเป้าหมาย: ${cbVal('cb-aud') || 'ไม่ระบุ'}
+- สถานที่: ${cbVal('cb-place') || 'ไม่ระบุ'}
+- วิทยากร/ผู้ดูแล: ${cbVal('cb-host') || 'ไม่ระบุ'}
+- การขออนุมัติผู้ใหญ่/งบ: ${cbVal('cb-appr')}
+- รายละเอียดเฉพาะ/ข้อจำกัด: ${cbVal('cb-notes') || 'ไม่มี'}
+
+[ทีมและ id ที่ใช้ได้ใน owner]
+${team}
+
+[กติกา]
+1. ตอบเป็น JSON เท่านั้น (ใส่ใน code block ได้) ตามรูปแบบด้านล่าง ห้ามมีข้อความอื่นนอก JSON
+2. งานแต่ละอันกำหนดเวลาเป็น "จำนวนวันเทียบกับวันจัด" (ลบ = ก่อนวันจัด, 0 = วันจัด, บวก = หลังวันจัด) ระบบจะคำนวณวันที่จริงเอง
+3. anchor: "first" = เทียบวันจัดรอบแรก (งานก่อนเริ่มทั้งโปรเจกต์ เช่น ขออนุมัติ เปิดขาย), "each" = ทำซ้ำทุกรอบ (เช่น เตรียมวัตถุดิบ ถ่ายคลิปวันงาน), "last" = เทียบรอบสุดท้าย (เช่น สรุปยอด ปิดโปรเจกต์)
+4. start <= due เสมอ, owner ต้องเป็น id จากรายชื่อทีมเท่านั้น, alert เป็นหนึ่งใน 1,2,3,5,7 (เตือนล่วงหน้ากี่วัน)
+5. ถ้าเป็นคลาสหลายรอบ ให้แยกงานที่ทำครั้งเดียวกับงานที่ทำทุกรอบให้ถูกต้อง อย่าสร้างงานซ้ำซ้อนโดยไม่จำเป็น
+6. ปรับแผนให้เหมาะกับกลุ่มเป้าหมาย ประเภทคลาส และข้อจำกัดด้านบน ห้ามเดาข้อมูลที่ไม่ได้ให้ ถ้าไม่แน่ใจให้ใส่ใน "questions"
+7. งานไม่ควรเกิน 30 งาน
+
+[รูปแบบ JSON]
+{
+  "summary": "สรุปแนวทางสั้นๆ 1-3 ประโยค",
+  "tasks": [
+    {"phase": "STRATEGY|APPROVAL|SALES|CONTENT|PREP|EVENT|FOLLOWUP", "title": "ชื่องาน", "anchor": "first|each|last", "start": -21, "due": -14, "owner": "id", "alert": 3}
+  ],
+  "risks": ["ความเสี่ยงที่ควรระวัง"],
+  "questions": ["สิ่งที่ยังไม่ชัดและต้องถามทีม"]
+}`;
+      const ta = document.getElementById('cb-prompt'); ta.value = prompt; ta.classList.remove('hidden');
+      if (copy) { copyTextSafe(prompt); showToast('คัดลอกคำสั่งแล้ว — นำไปวางใน Claude ได้เลย', 'success'); }
+    }
+    function cbExtractJson(txt) {
+      let t = String(txt || '').replace(/```json/gi, '```');
+      const fence = t.match(/```([\s\S]*?)```/); if (fence && fence[1].includes('{')) t = fence[1];
+      const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) return null;
+      try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
+    }
+    function cbOwner(o) {
+      const ms = appState.members, s = String(o || '').trim(), l = s.toLowerCase();
+      const f = ms.find(m => m.id === s) || ms.find(m => m.id === 'mem-' + s) || ms.find(m => String(m.id).replace(/^mem-/, '') === s) || ms.find(m => (m.name || '').toLowerCase().split(/\s+/)[0] === l) || ms.find(m => l && (m.name || '').toLowerCase().includes(l));
+      return f ? { id: f.id, ok: true } : { id: canonId('matt'), ok: false };
+    }
+    function cbReadReply() {
+      if (!perm.guard()) return;
+      const j = cbExtractJson(document.getElementById('cb-reply').value);
+      if (!j || !Array.isArray(j.tasks) || !j.tasks.length) { cbMsg('อ่านคำตอบไม่ได้: ต้องเป็น JSON ที่มี "tasks" — ลองให้ AI ตอบใหม่เป็น JSON เท่านั้น', true); return; }
+      const r = cbRounds(); if (!r.rounds.length) { cbMsg('ใส่วันจัดก่อน', true); return; }
+      if (!cbVal('cb-name')) { cbMsg('กรอกชื่อคลาสก่อน', true); return; }
+      const first = r.rounds[0].d, last = r.rounds[r.rounds.length - 1].d, nm = cbVal('cb-name'), multi = r.rounds.length > 1;
+      const clamp = (v, def) => { v = Math.round(+v); return isFinite(v) ? Math.max(-400, Math.min(400, v)) : def; };
+      let rows = [], badOwner = 0, skipped = 0;
+      j.tasks.slice(0, 60).forEach(t => {
+        const title = String((t && t.title) || '').trim().slice(0, 200); if (!title) { skipped++; return; }
+        let st = clamp(t.start, -7), du = clamp(t.due, st); if (du < st) du = st;
+        const ow = cbOwner(t.owner); if (!ow.ok) badOwner++;
+        const alert = [1, 2, 3, 5, 7].includes(+t.alert) ? +t.alert : 3, anchor = ['first', 'each', 'last'].includes(t.anchor) ? t.anchor : 'first';
+        const phase = String(t.phase || 'PLAN').toUpperCase().replace(/[^A-Z0-9 _\/\-]/g, '').slice(0, 20) || 'PLAN';
+        const mk = (base, sfx) => ({ phase, title: `[${nm}] ${title}${sfx}`, startDate: addDaysToDateStr(base, st), deadline: addDaysToDateStr(base, du), advanceDays: alert, assigneeId: ow.id, briefLabel: '', briefUrl: '' });
+        if (anchor === 'each') r.rounds.forEach(x => rows.push(mk(x.d, multi ? ` (รอบ ${formatThaiDateShort(x.d)})` : ''))); else rows.push(mk(anchor === 'last' ? last : first, ''));
+      });
+      if (!rows.length) { cbMsg('ไม่พบงานที่ใช้ได้ในคำตอบ', true); return; }
+      rows.sort((a, b) => a.deadline.localeCompare(b.deadline));
+      const pastN = rows.filter(x => x.deadline < getOffsetDateStr(0)).length;
+      aiGeneratedDraftRows = rows;
+      const g = cbVal('cb-type');
+      const sales = { seats: +cbVal('cb-seats') || 0, pk: cbPkgs(), cost: +cbVal('cb-budget') || 0, sponsor: 0, free: /ฟรี|ชุมชน/.test(cbVal('cb-goal')), ch: {} };
+      aiBriefMeta = { grp: g, sessions: r.rounds.slice(1).map(x => ({ d: x.d, e: x.e || '', n: '' })), endDate: r.rounds[0].e || '', sales: g === 'sell' ? sales : null };
+      document.getElementById('ai-project-name').value = nm;
+      document.getElementById('ai-target-date').value = first;
+      renderAIEditablePreview(); saveAIDraftRealtime();
+      document.getElementById('ai-preview-container').classList.remove('hidden');
+      const nb = document.getElementById('cb-ai-notes'), li = (a) => (Array.isArray(a) ? a : []).map(x => '<li>' + escapeHtml(String(x).slice(0, 300)) + '</li>').join('');
+      nb.innerHTML = (j.summary ? `<div><b>แนวทางจาก AI:</b> ${escapeHtml(String(j.summary).slice(0, 600))}</div>` : '') + (li(j.risks) ? `<div class="font-bold">ความเสี่ยง</div><ul class="list-disc pl-4">${li(j.risks)}</ul>` : '') + (li(j.questions) ? `<div class="font-bold text-[#C86D51]">ต้องถามทีมเพิ่ม</div><ul class="list-disc pl-4">${li(j.questions)}</ul>` : '');
+      nb.classList.toggle('hidden', !nb.innerHTML);
+      cbMsg(`สร้างตัวอย่างแผน ${rows.length} งานแล้ว — เลื่อนลงไปตรวจ/แก้ในตาราง แล้วกดบันทึก` + (badOwner ? ` • ${badOwner} งานระบุคนไม่ตรง ตั้งเป็นแมทไว้ก่อน` : '') + (skipped ? ` • ข้าม ${skipped} งานที่ไม่มีชื่อ` : '') + (pastN ? ` • ⚠ ${pastN} งานเลยกำหนดไปแล้ว ควรเลื่อนวัน` : ''), pastN > 0 || badOwner > 0);
+      document.getElementById('ai-preview-container').scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    }
+    function cbApplyMeta(p) {
+      const m = aiBriefMeta; if (!m || !p) return;
+      if (m.grp && GR[m.grp]) { p.grp = m.grp; p.code = nextProjCode(m.grp); p.category = GR[m.grp][0]; }
+      if (m.sessions && m.sessions.length) p.sessions = m.sessions;
+      if (m.endDate) p.endDate = m.endDate;
+      if (m.sales) p.sales = m.sales;
+      aiBriefMeta = null;
+    }
+    function cbTpls() { try { const a = JSON.parse(localStorage.getItem(CB_TPL_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function cbSetTpls(a) { try { localStorage.setItem(CB_TPL_KEY, JSON.stringify(a)); return true; } catch (e) { showToast('บันทึกแม่แบบไม่ได้ (เบราว์เซอร์ไม่อนุญาต)', 'error'); return false; } }
+    function cbRenderTpls() { const s = document.getElementById('cb-tpl'); if (!s) return; const a = cbTpls(); s.innerHTML = a.length ? a.map((t, i) => `<option value="${i}">${escapeHtml(t.name)}</option>`).join('') : '<option value="">— ยังไม่มีแม่แบบ —</option>'; }
+    function cbSaveTpl() {
+      const nm = cbVal('cb-name'); if (!nm) { showToast('กรอกชื่อคลาสก่อน', 'error'); return; }
+      const data = {}; CB_FIELDS.forEach(id => { if (id !== 'cb-dates') data[id] = cbVal(id); });
+      const a = cbTpls(), i = a.findIndex(t => t.name === nm), tpl = { name: nm, data, reply: cbVal('cb-reply').slice(0, 20000) };
+      if (i >= 0) { if (!confirm('มีแม่แบบชื่อนี้แล้ว ต้องการแทนที่หรือไม่?')) return; a[i] = tpl; } else a.push(tpl);
+      if (cbSetTpls(a.slice(-30))) { cbRenderTpls(); showToast('บันทึกแม่แบบ "' + nm + '" แล้ว (วันจัดไม่ถูกบันทึก ต้องใส่ใหม่ทุกครั้ง)', 'success'); }
+    }
+    function cbLoadTpl() {
+      const t = cbTpls()[+document.getElementById('cb-tpl').value]; if (!t) return;
+      Object.entries(t.data || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (el && CB_FIELDS.includes(k)) el.value = v; });
+      document.getElementById('cb-reply').value = t.reply || '';
+      showToast('โหลดแม่แบบแล้ว — ใส่วันจัดใหม่ แล้วกด "อ่านคำตอบ" ใช้แผนเดิมได้เลย หรือสร้างคำสั่งใหม่', 'success');
+    }
+    function cbDelTpl() { const i = +document.getElementById('cb-tpl').value, a = cbTpls(); if (!a[i] || !confirm('ลบแม่แบบ "' + a[i].name + '"?')) return; a.splice(i, 1); cbSetTpls(a); cbRenderTpls(); }
+    document.addEventListener('DOMContentLoaded', cbRenderTpls);
+
     function generateAITimelinePlan() {
+      aiBriefMeta = null;
       const projName = document.getElementById('ai-project-name').value.trim() || 'โปรเจกต์ใหม่ของทีมแมท';
       const targetDate = document.getElementById('ai-target-date').value || getOffsetDateStr(25);
       const duration = Number(document.getElementById('ai-prep-duration').value || 30);
@@ -4358,6 +4659,8 @@
         targetDate,
         color: colorClash('', color) ? (PAL.find(c => !usedColors('').includes(c)) || color) : color
       });
+
+      cbApplyMeta(appState.projects[appState.projects.length - 1]);
 
       aiGeneratedDraftRows.forEach((r, idx) => {
         const links = r.briefUrl ? [{ label: r.briefLabel || 'ไฟล์บรีฟหลัก', url: r.briefUrl }] : [];
