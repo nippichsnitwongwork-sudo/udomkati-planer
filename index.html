@@ -984,7 +984,7 @@
   <!-- MODAL 2: CALENDAR DAY DETAIL MODAL         -->
   <!-- ========================================== -->
   <div id="day-detail-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="flat-card max-w-lg w-full p-6 space-y-4 bg-[#F7F6F2] dark:bg-[#1E1E1C]">
+    <div class="flat-card max-w-lg w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto bg-[#F7F6F2] dark:bg-[#1E1E1C]">
       <div class="flex items-center justify-between pb-3 border-b-[1.5px] border-[#1E1E1E]">
         <div>
           <h3 id="day-modal-title" class="font-extrabold text-base">รายการงานในวันที่เลือก</h3>
@@ -1008,7 +1008,7 @@
   <!-- MODAL 3: ADD / EDIT PROJECT                -->
   <!-- ========================================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="flat-card max-w-md w-full p-6 space-y-4 bg-[#F7F6F2] dark:bg-[#1E1E1C]">
+    <div class="flat-card max-w-xl w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto bg-[#F7F6F2] dark:bg-[#1E1E1C]">
       <div class="flex items-center justify-between pb-3 border-b-[1.5px] border-[#1E1E1E]">
         <div>
           <h3 id="project-modal-title" class="font-extrabold text-base">เพิ่ม / แก้ไขโปรเจกต์</h3>
@@ -1037,7 +1037,7 @@
           </div>
         </div>
       </div>
-      <div class="flex items-center justify-end gap-2 pt-3 border-t-[1.5px] border-[#1E1E1E]">
+      <div class="sticky bottom-0 z-10 flex items-center justify-end gap-2 pt-3 pb-1 -mb-2 border-t-[1.5px] border-[#1E1E1E] bg-[#F7F6F2] dark:bg-[#1E1E1C]">
         <button onclick="closeProjectModal()" class="avant-btn-outline px-4 py-2 text-xs">ปิด</button>
         <button onclick="saveProjectFromModal()" class="avant-btn-primary px-5 py-2 text-xs">บันทึกโปรเจกต์</button>
       </div>
@@ -1048,7 +1048,7 @@
   <!-- MODAL 4: SMART DELETE PROJECT CONFIRMATION -->
   <!-- ========================================== -->
   <div id="delete-project-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="flat-card max-w-md w-full p-6 space-y-4 bg-[#F7F6F2] dark:bg-[#1E1E1C]">
+    <div class="flat-card max-w-md w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto bg-[#F7F6F2] dark:bg-[#1E1E1C]">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl bg-[#C86D51] text-white border-[1.5px] border-[#1E1E1E] flex items-center justify-center shrink-0">
           <i class="ph-bold ph-warning-octagon text-2xl"></i>
@@ -1092,7 +1092,7 @@
   <!-- MODAL 5: PROJECT MANAGER & BULK DELETE     -->
   <!-- ========================================== -->
   <div id="project-manager-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="flat-card max-w-lg w-full p-6 space-y-4 bg-[#F7F6F2] dark:bg-[#1E1E1C]">
+    <div class="flat-card max-w-lg w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto bg-[#F7F6F2] dark:bg-[#1E1E1C]">
       <div class="flex items-center justify-between pb-3 border-b-[1.5px] border-[#1E1E1E]">
         <div>
           <h3 class="font-extrabold text-base">จัดการ / ลบโปรเจกต์ทั้งหมดของแมท</h3>
@@ -1355,7 +1355,7 @@
 
   <!-- LOGIN OVERLAY -->
   <div id="login-overlay" class="fixed inset-0 z-[60] hidden bg-[#F7F6F2] dark:bg-[#141413] flex items-center justify-center p-4">
-    <div class="flat-card max-w-md w-full p-7 space-y-4 text-xs">
+    <div class="flat-card max-w-md w-full p-7 space-y-4 text-xs max-h-[92vh] overflow-y-auto">
       <div>
         <span class="text-[10px] font-mono uppercase tracking-widest text-[#C86D51] font-bold">MATT.CMD // TEAM ACCESS</span>
         <h2 class="font-extrabold text-xl mt-1">เข้าสู่ระบบเพื่อใช้งาน</h2>
@@ -1469,7 +1469,7 @@
 
     const GR = { know:['Knowledge (คลาสเบียร์/บาร์)','prod','KN'], work:['Workshop (Event/Craft lover)','prod','WS'], sell:['ขายคลาส & Workshop','content','SL'], read:['อ่านเล่น/ความรู้ (เพิ่มผู้ติดตาม)','content','RD'] };
     const TL = { prod:'Production', content:'Content' };
-    const PAL = ['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#46a5a5','#f032e6','#a3b800','#008080','#9a6324','#800000','#808000','#000075','#e8a0bf','#2f9e44','#ff6f61','#6b5b95','#00a6d6','#b8860b','#5c7a29','#c2185b','#37474f','#ff9800','#7b1fa2','#0097a7','#8d6e63','#d32f2f','#1976d2','#689f38','#fbc02d'];
+    const PAL = ['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#46a5a5','#f032e6','#a3b800','#008080','#9a6324','#800000','#808000','#000075','#e8a0bf','#2f9e44','#ff6f61','#6b5b95','#00a6d6','#b8860b','#5c7a29','#c2185b','#37474f','#ff9800','#7b1fa2','#0097a7','#8d6e63','#d32f2f','#1976d2','#689f38','#fbc02d','#01796f','#d2691e','#4b0082','#00ced1','#dc143c','#556b2f','#ff1493','#1e90ff','#ffd700','#8b008b','#2e8b57','#cd853f'];
     const CH_KEYS = [['ig','IG'],['fb','Facebook'],['line','LINE'],['ref','แนะนำ'],['other','อื่นๆ']];
     let showEvBanner = true, pjSess = [];
     let yearViewYear = new Date().getFullYear(), yearGrp = '', archYear = 'all';
@@ -2695,8 +2695,8 @@
     function allProjects() { return appState.projects.concat(appState.aprojects || []); }
     function nextProjCode(g) { const n = allProjects().filter(p => p.grp === g).reduce((m, p) => Math.max(m, parseInt((p.code || '').split('-')[1]) || 0), 0) + 1; return GR[g][2] + '-' + String(n).padStart(2, '0'); }
     function codeFor(id, g) { const p = appState.projects.find(x => x.id === id); if (!g) return ''; return p && p.grp === g && p.code ? p.code : nextProjCode(g); }
-    function usedColors(id) { return allProjects().filter(p => p.id !== id).map(p => (p.color || '').toLowerCase()); }
-    function colorClash(id, c) { const f = allProjects().find(p => p.id !== id && (p.color || '').toLowerCase() === String(c).toLowerCase()); return f ? f.name : ''; }
+    function usedColors(id) { return appState.projects.filter(p => p.id !== id).map(p => (p.color || '').toLowerCase()); }
+    function colorClash(id, c) { const f = appState.projects.find(p => p.id !== id && (p.color || '').toLowerCase() === String(c).toLowerCase()); return f ? f.name : ''; }
     function isLinkedSell(p) { return p.grp === 'sell' && p.link && allProjects().some(x => x.id === p.link); }
     function evDates(p) {
       const src = (p.link && allProjects().find(x => x.id === p.link)) || p, out = [];
@@ -2730,11 +2730,12 @@
       let w = document.getElementById('pj-sess-box');
       if (!w) { w = document.createElement('div'); w.id = 'pj-sess-box'; w.className = 'space-y-2 pt-3 border-t border-[#D5D0C5]'; box.appendChild(w); }
       const inp = 'border border-[#1E1E1E] rounded-lg px-1.5 py-1 text-[11px] bg-white dark:bg-[#252422]';
-      w.innerHTML = `<div class="flex items-center justify-between"><label class="text-xs font-bold">วันงานเพิ่มเติม / รอบคลาสซ้ำ (${pjSess.length})</label><button type="button" onclick="addPjSess()" class="text-[11px] underline font-bold text-[#C86D51]">+ เพิ่มวัน/รอบ</button></div>
+      w.innerHTML = `<div class="flex items-center justify-between"><label class="text-xs font-bold">วันงานเพิ่มเติม / รอบคลาสซ้ำ (${pjSess.length})</label><span class="flex gap-3"><button type="button" onclick="clearPjSess()" class="text-[11px] underline text-[#6E6A63]">ล้างทั้งหมด</button><button type="button" onclick="addPjSess()" class="text-[11px] underline font-bold text-[#C86D51]">+ เพิ่มวัน/รอบ</button></span></div>
         <div class="text-[10px] text-[#6E6A63]">วันแรก = "วันเป้าหมายหลัก" ด้านบน • เพิ่มวันที่ไม่ต่อเนื่องได้ เช่น เรียนทุกเสาร์ • ใส่ "ถึงวันที่" เมื่อรอบนั้นจัดหลายวันติดกัน</div>
-        ${pjSess.map((x, i) => `<div class="grid grid-cols-12 gap-1.5 items-center"><input type="date" value="${x.d || ''}" oninput="pjSess[${i}].d=this.value" class="col-span-4 font-mono ${inp}" /><input type="date" value="${x.e || ''}" title="ถึงวันที่ (ถ้ามี)" oninput="pjSess[${i}].e=this.value" class="col-span-4 font-mono ${inp}" /><input value="${escapeHtml(x.n || '')}" placeholder="ชื่อรอบ" oninput="pjSess[${i}].n=this.value" class="col-span-3 ${inp}" /><button type="button" onclick="delPjSess(${i})" class="col-span-1 text-[#C86D51] font-bold">✕</button></div>`).join('')}
+        <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${pjSess.map((x, i) => `<div class="grid grid-cols-12 gap-1.5 items-center"><input type="date" value="${x.d || ''}" oninput="pjSess[${i}].d=this.value" class="col-span-4 font-mono ${inp}" /><input type="date" value="${x.e || ''}" title="ถึงวันที่ (ถ้ามี)" oninput="pjSess[${i}].e=this.value" class="col-span-4 font-mono ${inp}" /><input value="${escapeHtml(x.n || '')}" placeholder="ชื่อรอบ" oninput="pjSess[${i}].n=this.value" class="col-span-3 ${inp}" /><button type="button" onclick="delPjSess(${i})" class="col-span-1 text-[#C86D51] font-bold">✕</button></div>`).join('')}</div>
         <div class="p-2.5 rounded-lg bg-[#EAE7DF]/70 dark:bg-[#252422] border border-[#1E1E1E]/30 text-[11px] space-y-1.5"><div class="font-bold">🔁 สร้างรอบซ้ำอัตโนมัติ (Routine Class)</div><div class="flex flex-wrap items-center gap-1.5">เริ่มวันที่ <input id="rt-start" type="date" class="font-mono ${inp}" /> ทุก <input id="rt-every" type="number" min="1" max="90" value="7" class="w-14 ${inp}" /> วัน × <input id="rt-count" type="number" min="1" max="26" value="4" class="w-14 ${inp}" /> รอบ <button type="button" onclick="genPjSess()" class="px-2.5 py-1 rounded-full bg-[#1E1E1E] text-white font-bold">สร้าง</button></div></div>`;
     }
+    function clearPjSess() { if (pjSess.length && confirm('ล้างวันงานเพิ่มเติมทั้งหมด ' + pjSess.length + ' รอบ?')) { pjSess = []; renderSessEditor(); handleProjectModalRealtimeEdit(); } }
     function addPjSess() { pjSess.push({ d: '', e: '', n: '' }); renderSessEditor(); }
     function delPjSess(i) { pjSess.splice(i, 1); renderSessEditor(); handleProjectModalRealtimeEdit(); }
     function genPjSess() {
@@ -2765,7 +2766,7 @@
             <select id="pj-link" class="w-full bg-white dark:bg-[#252422] border-[1.5px] border-[#1E1E1E] rounded-xl px-3 py-2"><option value="">— ยังไม่ผูก —</option>${prods.map(x => `<option value="${x.id}" ${p && p.link === x.id ? 'selected' : ''}>${escapeHtml(x.code || '')} ${escapeHtml(x.name)}</option>`).join('')}</select></div>
         </div>
         <div><div class="flex items-center justify-between mb-1"><label class="text-xs font-bold">สีโปรเจกต์ (ห้ามซ้ำ)</label><button type="button" onclick="autoPickColor()" class="text-[11px] underline font-bold text-[#C86D51]">ให้ระบบเลือกสี</button></div>
-          <div id="pj-pal" class="flex flex-wrap gap-1.5">${PAL.map(c => { const u = used.includes(c); const owner = u ? (allProjects().find(x => x.id !== projId && (x.color || '').toLowerCase() === c) || {}).name : ''; return `<button type="button" data-c="${c}" ${u ? 'disabled' : ''} title="${u ? 'ใช้แล้ว: ' + escapeHtml(owner) : c}" onclick="setProjColor('${c}')" class="w-6 h-6 rounded-md border border-[#1E1E1E] ${u ? 'opacity-20 cursor-not-allowed' : ''} ${colorEl.value.toLowerCase() === c ? 'ring-2 ring-offset-2 ring-[#1E1E1E]' : ''}" style="background:${c}"></button>`; }).join('')}</div></div>`;
+          <div id="pj-pal" class="flex flex-wrap gap-1.5">${PAL.map(c => { const u = used.includes(c); const owner = u ? (appState.projects.find(x => x.id !== projId && (x.color || '').toLowerCase() === c) || {}).name : ''; return `<button type="button" data-c="${c}" ${u ? 'disabled' : ''} title="${u ? 'ใช้แล้ว: ' + escapeHtml(owner) : c}" onclick="setProjColor('${c}')" class="w-6 h-6 rounded-md border border-[#1E1E1E] ${u ? 'opacity-20 cursor-not-allowed' : ''} ${colorEl.value.toLowerCase() === c ? 'ring-2 ring-offset-2 ring-[#1E1E1E]' : ''}" style="background:${c}"></button>`; }).join('')}</div></div>`;
     }
     function onPjGrpChange() {
       const g = document.getElementById('pj-grp').value, id = document.getElementById('form-project-id').value;
@@ -2835,7 +2836,7 @@
           const dn = new Date(yearViewYear, i + 1, 0).getDate(), ym = yearViewYear + '-' + String(i + 1).padStart(2, '0');
           const rows = ps.map(p => ({ p, xs: evDates(p).filter(x => x.s.slice(0, 7) <= ym && x.e.slice(0, 7) >= ym) })).filter(r => r.xs.length);
           return `<div class="space-y-1.5"><div class="text-xs font-extrabold">${m} <span class="font-mono text-[#6E6A63] font-normal">${rows.length} โปรเจกต์</span></div>
-            <div class="grid gap-px" style="grid-template-columns:repeat(${dn},minmax(0,1fr))">${Array.from({ length: dn }, (_, k) => { const d = ym + '-' + String(k + 1).padStart(2, '0'); const hit = rows.find(r => r.xs.some(x => d >= x.s && d <= x.e)); const e = hit && hit.p; return `<div title="${e ? escapeHtml((e.code || '') + ' ' + e.name) : d}" ${e && !inArch(e) && perm.isAdmin() ? `onclick="openProjectModal('${e.id}')"` : ''} class="h-6 text-[8px] text-center leading-6 ${e ? 'text-white cursor-pointer font-bold' : 'bg-[#EAE7DF]/60 dark:bg-[#252422] text-[#6E6A63]'}" style="${e ? 'background:' + e.color : ''}">${k + 1}</div>`; }).join('')}</div>
+            <div class="grid gap-px" style="grid-template-columns:repeat(${dn},minmax(0,1fr))">${Array.from({ length: dn }, (_, k) => { const d = ym + '-' + String(k + 1).padStart(2, '0'); const hit = rows.find(r => r.xs.some(x => d >= x.s && d <= x.e)); const e = hit && hit.p; return `<div title="${e ? escapeHtml((e.code || '') + ' ' + e.name) : d}" ${e && !inArch(e) && perm.isAdmin() ? `onclick="openProjectModal('${e.id}')"` : ''} class="h-6 text-[8px] text-center leading-6 ${e ? 'text-white cursor-pointer font-bold' : 'bg-[#EAE7DF]/60 dark:bg-[#252422] text-[#6E6A63]'}" style="${e ? 'background:' + e.color + (inArch(e) ? ';opacity:.5' : '') : ''}">${k + 1}</div>`; }).join('')}</div>
             ${rows.map(r => `<div class="text-[11px]"><span class="px-1.5 rounded text-white font-mono text-[10px]" style="background:${r.p.color}">${escapeHtml(r.p.code || '')}</span> ${escapeHtml(r.p.name)} • ${r.xs.map(fmtEv).join(', ')}${inArch(r.p) ? ' <span class="opacity-60">(ในคลัง)</span>' : ''}</div>`).join('')}</div>`;
         }).join('')}</div>`;
     }
@@ -2898,6 +2899,7 @@
       const p = (appState.aprojects || []).find(x => x.id === id); if (!p) return;
       pushUndoState('กู้คืนจากคลัง "' + p.name + '"');
       const { archivedAt, ...rest } = p;
+      if (colorClash(rest.id, rest.color)) { const f = PAL.find(c => !usedColors('').includes(c)); if (f) rest.color = f; }
       appState.aprojects = appState.aprojects.filter(x => x.id !== id);
       appState.projects.push(rest);
       const ts = (appState.atasks || []).filter(t => t.projectId === id);
@@ -4354,7 +4356,7 @@
         name: projName,
         category: 'AI & PDF Planned Project',
         targetDate,
-        color
+        color: colorClash('', color) ? (PAL.find(c => !usedColors('').includes(c)) || color) : color
       });
 
       aiGeneratedDraftRows.forEach((r, idx) => {
